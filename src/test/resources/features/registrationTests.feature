@@ -39,7 +39,7 @@ Feature: User Registration
     Then Username validation should be: "<result>"
     Examples:
     | username | result |
-    | username | valid |
+    # | username | valid | #This line is redundant (line 20)
     | _InvalidUsername | invalid |
     | 1InvalidUsername | invalid |
 
@@ -49,7 +49,7 @@ Feature: User Registration
     Then Password validation should be: "<result>"
     Examples:
     | password | result |
-    | Password-_00000000000000000000 | valid |
+    # | Password-_00000000000000000000 | valid | #This line is redundant (line 31)
     | _password | invalid |
     | 1password | invalid |
 
@@ -59,7 +59,7 @@ Feature: User Registration
     Then Username validation should be: "<result>"
     Examples:
     | username | result |
-    | Ab3_-    | valid  |
+    # | Ab3_-    | valid  | #This line is redundant (line 20)
     | Username% | invalid |
 
   # UID7 - Password must contain lowercase, uppercase, and numeric characters
@@ -68,15 +68,16 @@ Feature: User Registration
     Then Password validation should be: "<result>"
     Examples:
     | password | result |
-    | Password-_00000000000000000000 | valid |
+    # | Password-_00000000000000000000 | valid | #This line is redundant (line 32)
     | Password-_0% | invalid |
     | password | invalid |
 
   # UID8 - Passwords should support dashes and underscores
+  # This scenario seems redundant
   Scenario Outline: Validate dashes and underscores are allowed
     When A user registers with password: "<password>"
     Then Password validation should be: "<result>"
     Examples:
     | password | result |
-    | Password-_00000000000000000000 | valid |
+    # | Password-_00000000000000000000 | valid | #This line is redundant (line 32)
     # Sad path really isn't necessary since we're only checking if those characters are supported
