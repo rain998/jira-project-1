@@ -6,10 +6,12 @@ The scenarios use Selenium in headless Chrome; the browser window does not appea
 
 ## Files
 
-- `PlanetSteps.java` links the feature wording to browser actions and assertions.
-- `BrowserSupport.java` starts and closes Chrome for each scenario, logs in, reads alerts,
-  checks table rows, creates image files, and removes planets created by valid tests.
-  It has no moon-specific actions. Its `type` parameter keeps common table logic reusable.
+- `steps/PlanetSteps.java` links feature wording to assertions and page actions.
+- `TestRunner.java` selects the planet feature and starts/closes a fresh Chrome session
+  for each scenario using Cucumber hooks.
+- `pom/PlanetariumPage.java` contains Planetarium page elements and Selenium actions,
+  including login, submitting planets, reading table rows, and deleting test planets.
+  Teammates can reuse the runner's browser hooks and add page objects for other features.
 - `application/Planetarium.jar` is the application under test.
 - `application/setup-reset.sql` recreates the sample SQLite database.
 

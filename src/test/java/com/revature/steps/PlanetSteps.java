@@ -1,69 +1,82 @@
 package com.revature.steps;
 
+import com.revature.TestRunner;
+import com.revature.pom.PlanetariumPage;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.Select;
+import io.cucumber.java.en.When;
+
 import static org.junit.Assert.*;
 
+/** Cucumber wording and assertions for the planet feature. */
 public class PlanetSteps {
+    private PlanetariumPage page() { return TestRunner.page(); }
+
     @Given("I log in as Batman")
-    public void login() { BrowserSupport.loginAsBatman(); }
+    public void login() { page().loginAsBatman(); }
 
     @When("I submit a planet named {string}")
-    public void planet(String name) {
-        // Remember the previous count so an existing row cannot cause a false pass.
-        BrowserSupport.submittedName = name;
-        BrowserSupport.previousMatches = BrowserSupport.matchingRows("planet", name);
-        new Select(BrowserSupport.element("locationSelect")).selectByValue("planet");
-        BrowserSupport.element("planetNameInput").sendKeys(name);
-        BrowserSupport.browser.findElement(By.xpath("//button[normalize-space()='Submit Planet']")).click();
-        BrowserSupport.alertText = BrowserSupport.alertIfPresent();
-    }
+    public void submitPlanet(String name) { page().submitPlanet(name); }
 
     @Then("the planet submission should be {string} in the browser")
-    public void planetResult(String expected) { BrowserSupport.checkCelestialResult("planet", expected); }
+    public void checkSubmission(String expected) {
+        if (expected.equals("valid")) {
+            assertTrue("Expected planet '" + page().submittedName() + "' to appear; alert: "
+                    + page().lastAlert(), page().newPlanetAppears());
+            assertNull("Unexpected error alert", page().lastAlert());
+            page().deletePlanet(page().submittedName());
+        } else if (expected.equals("invalid")) {
+            // A rejected name must not create an additional table row.
+            assertEquals("Invalid planet should not be added", page().previousPlanetCount(),
+                    page().planetCount(page().submittedName()));
+        } else {
+            fail("Unknown expected result: " + expected);
+        }
+    }
 
     @Then("the planet should appear in Batman's table")
-    public void visible() { BrowserSupport.wait.until(org.openqa.selenium.support.ui.ExpectedConditions.textToBePresentInElementLocated(By.id("celestialTable"), BrowserSupport.submittedName)); }
+    public void planetVisible() { page().waitForPlanet(page().submittedName()); }
 
     @When("I submit a planet named {string} again")
-    public void duplicate(String name) { planet(name); }
+    public void submitDuplicate(String name) { page().submitPlanet(name); }
 
     @Then("the duplicate planet should be rejected")
     public void duplicateRejected() {
-        String name = BrowserSupport.submittedName;
-        assertEquals("Only one planet should be listed", 1, BrowserSupport.matchingRows("planet", name));
-        BrowserSupport.delete("planet", name);
+        assertEquals("Only one planet should be listed", 1,
+                page().planetCount(page().submittedName()));
+        page().deletePlanet(page().submittedName());
     }
 
     @When("I log out and log in as Superman")
-    public void switchUser() {
-        BrowserSupport.element("logoutButton").click();
-        BrowserSupport.wait.until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(By.id("usernameInput")));
-        BrowserSupport.loginAs("Superman", "Iamop1938");
-    }
+    public void switchUser() { page().loginAsSuperman(); }
 
     @Then("I should not see the planet named {string}")
     public void hiddenFromOtherUser(String name) {
-        // Switch back to the owner before removing the test planet.
-        assertFalse("Another user's planet is visible", BrowserSupport.browser.findElement(By.id("celestialTable")).getText().contains(name));
-        BrowserSupport.loginAsBatman();
-        BrowserSupport.delete("planet", name);
+        assertFalse("Another user's planet is visible", page().tableContains(name));
+        // Restore Batman's login to remove the planet created by this scenario.
+        page().loginAsBatman();
+        page().deletePlanet(name);
     }
 
     @When("I submit a planet named {string} with a {word} image")
-    public void planetWithImage(String name, String format) throws Exception {
-        BrowserSupport.submittedName = name;
-        BrowserSupport.previousMatches = BrowserSupport.matchingRows("planet", name);
-        BrowserSupport.choose("planet");
-        BrowserSupport.element("planetNameInput").sendKeys(name);
-        BrowserSupport.element("planetImageInput").sendKeys(BrowserSupport.imageFile(format).toString());
-        BrowserSupport.browser.findElement(By.xpath("//button[normalize-space()='Submit Planet']")).click();
-        BrowserSupport.alertText = BrowserSupport.alertIfPresent();
+    public void submitPlanetWithImage(String name, String format) throws Exception {
+        page().submitPlanetWithImage(name, format);
     }
 
     @Then("the planet image submission should be {string} in the browser")
-    public void imageResult(String expected) { BrowserSupport.checkImageResult("planet", expected); }
+    public void checkImageSubmission(String expected) {
+        if (expected.equals("invalid")) {
+            checkSubmission(expected);
+            return;
+        }
+        if (!expected.equals("valid")) fail("Unknown expected result: " + expected);
+
+        assertTrue("Expected planet '" + page().submittedName() + "' with an image to appear; alert: "
+                + page().lastAlert(), page().newPlanetAppears());
+        String source = page().planetImageSource(page().submittedName());
+        assertNotNull("Image source is missing", source);
+        assertTrue("Image data is missing", source.contains("base64,")
+                && !source.endsWith("base64,null") && source.length() > 40);
+        page().deletePlanet(page().submittedName());
+    }
 }
