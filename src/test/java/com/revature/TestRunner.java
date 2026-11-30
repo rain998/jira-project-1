@@ -9,7 +9,7 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 
 @Suite // tells JUnit this is the entry point for test suite
 @IncludeEngines("cucumber") // tells JUnit cucumber will be running one or more of these tests
-@SelectPackages("features") // tells JUnit where to find the tests
+@SelectPackages("features")// tells JUnit where to find the tests
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature.steps") // tells Cucumber where to find glue steps
 @ConfigurationParameter(
         key = PLUGIN_PROPERTY_NAME,
