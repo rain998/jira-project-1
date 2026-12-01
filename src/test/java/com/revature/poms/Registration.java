@@ -24,24 +24,34 @@ public class Registration {
     public Registration(WebDriver driver ){
         this.driver =  driver;
     }
-    public String Register(String username, String password){
+    public String Register(String username, String password) {
+
         driver.findElement(usernameField).sendKeys(username);
         driver.findElement(passwordField).sendKeys(password);
         driver.findElement(registration).click();
 
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
 
             Alert alert = wait.until(ExpectedConditions.alertIsPresent());
 
             String alertMessage = alert.getText();
+
+            System.out.println("ALERT DETECTED: " + alertMessage);
 
             alert.accept();
 
             return alertMessage;
 
         } catch (TimeoutException e) {
+
+            System.out.println("NO ALERT DETECTED");
+            System.out.println("Current URL: " + driver.getCurrentUrl());
+            System.out.println("Page title: " + driver.getTitle());
+
             return null;
         }
     }
 }
+
+

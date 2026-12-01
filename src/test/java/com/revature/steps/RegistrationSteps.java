@@ -11,18 +11,18 @@ import static org.junit.jupiter.api.Assertions.*;
 public class RegistrationSteps {
 
     private WebDriver driver = Hooks.driver;
-    private Registration registrationPage = new Registration(driver);
+    private Registration registrationPage;
     private String alertMessage;
     // Given statement about what we're testing
     @Given("The registration system is available")
     public void registrationSystemIsAvailable(){
+        registrationPage = new Registration(driver);
         registrationPage.openRegistrationPage();
     }
 
     // Username tests
     @When("A user registers with username: {string} and password: {string}")
     public void usernameValidation(String username,String password) {
-
         alertMessage = registrationPage.Register(username, password);
     }
 
