@@ -6,11 +6,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
-import java.time.Duration;
-
 public class Login {
     // Initializing driver
     private WebDriver driver;
+
 
     // Setting base URL
     private final String LOGIN_URL = "http://localhost:8080";
@@ -62,16 +61,8 @@ public class Login {
         this.clickSubmit();
     }
 
-    // Navigate to registration
-
-
     // Logging out (probably should be in the Home POM class)
     public void logout() {
         driver.findElement(By.id("logoutButton")).click();
-    }
-
-    // Sets delay (will change this later)
-    public void waitHalfSecond() {
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0, 500_000_000L));
     }
 }

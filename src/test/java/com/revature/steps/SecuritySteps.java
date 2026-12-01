@@ -26,7 +26,6 @@ public class SecuritySteps {
     @Then("The password should not be visible in the DOM: {string}")
     public void the_password_should_not_be_visible_in_the_dom(String password) {
         String xpath = "//*[text()='" + password + "']";
-        pages.getLoginPage().waitHalfSecond();
         List<WebElement> check = driver.findElements(By.xpath(xpath));
         boolean result = check.isEmpty();
         pages.getLoginPage().logout();
@@ -37,7 +36,6 @@ public class SecuritySteps {
     @Then("Other user resources should not be visible: {string}")
     public void other_user_resources_should_not_be_visible(String planet) {
         String xpath = "//td[text()='" + planet + "']";
-        pages.getLoginPage().waitHalfSecond();
         List<WebElement> check = driver.findElements(By.xpath(xpath));
         boolean result = check.isEmpty();
         pages.getLoginPage().logout();
@@ -50,7 +48,6 @@ public class SecuritySteps {
     }
     @Then("Login page should be displayed")
     public void login_page_should_be_displayed() {
-        pages.getLoginPage().waitHalfSecond();
         assertAll(
                 "Grouped Assertions",
                 () -> assertEquals("Planetarium Login", driver.getTitle()),
