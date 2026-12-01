@@ -29,3 +29,8 @@ public class PageObjectManager {
 //        return homePage;
 //    }
 }
+
+/*
+    To use the PageObjectManager, use the statement
+    pages.<getThePageYouAreLookingFor>().method();
+ */
