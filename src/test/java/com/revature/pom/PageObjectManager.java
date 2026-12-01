@@ -9,6 +9,8 @@ import org.openqa.selenium.WebDriver;
 public class PageObjectManager {
     // POM objects go here
     private final Login loginPage;
+//    private final Registration registrationPage;
+//    private final Home homePage;
 
     // Constructor initializes all the objects
     public PageObjectManager(WebDriver driver) {
@@ -20,4 +22,10 @@ public class PageObjectManager {
     public Login getLoginPage() {
         return loginPage;
     }
+//    public Registration getRegistrationPage() {
+//        return registrationPage;
+//    }
+//    public Home getHomePage() {
+//        return homePage;
+//    }
 }
