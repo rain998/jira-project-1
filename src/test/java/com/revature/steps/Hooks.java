@@ -10,8 +10,6 @@ public class Hooks {
     public static void setup(){
         driver =new FirefoxDriver();
         driver.manage().window().maximize();
-
-
     }
 
     @AfterAll
