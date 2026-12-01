@@ -17,20 +17,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 
-/** Selenium actions and page data for the Planetarium UI. */
-public class PlanetariumPage {
+/** Selenium actions and page data for the logged-in Planetarium home page. */
+public class Home {
     private static final Duration WAIT = Duration.ofSeconds(8);
     private final WebDriver driver;
     private final WebDriverWait wait;
-    private final String baseUrl;
     private String submittedName;
     private String lastAlert;
     private int previousPlanetCount;
 
-    // PageFactory gives the fields the same role as WikiHome's @FindBy fields.
-    @FindBy(id = "usernameInput") private WebElement usernameInput;
-    @FindBy(id = "passwordInput") private WebElement passwordInput;
-    @FindBy(css = "input[type=submit]") private WebElement loginButton;
+    // Login fields and actions live in Login.java from the main branch.
     @FindBy(id = "locationSelect") private WebElement locationSelect;
     @FindBy(id = "planetNameInput") private WebElement planetNameInput;
     @FindBy(id = "planetImageInput") private WebElement planetImageInput;
@@ -38,32 +34,25 @@ public class PlanetariumPage {
     @FindBy(id = "deleteButton") private WebElement deleteButton;
     @FindBy(id = "logoutButton") private WebElement logoutButton;
 
-    public PlanetariumPage(WebDriver driver, String baseUrl) {
+    public Home(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, WAIT);
-        this.baseUrl = baseUrl;
         PageFactory.initElements(driver, this);
     }
 
-    public void loginAsBatman() {
-        loginAs("Batman", "Iamthenight1939");
-        // Earth is Batman's seed planet; wait until his table has loaded.
+    public void waitForBatmanHome() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("celestialTable")));
+        // Earth is Batman's seed planet; it confirms his data has loaded.
         wait.until(d -> planetCount("Earth") == 1);
     }
 
-    public void loginAsSuperman() {
-        logoutButton.click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("usernameInput")));
-        loginAs("Superman", "Iamop1938");
-    }
-
-    private void loginAs(String username, String password) {
-        driver.get(baseUrl + "/");
-        usernameInput.sendKeys(username);
-        passwordInput.sendKeys(password);
-        loginButton.click();
+    public void waitForHome() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("celestialTable")));
         wait.until(d -> d.findElements(By.cssSelector("#celestialTable tr")).size() > 1);
+    }
+
+    public void logout() {
+        logoutButton.click();
     }
 
     public void submitPlanet(String name) {

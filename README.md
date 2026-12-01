@@ -2,16 +2,18 @@
 
 This branch runs the planet scenarios from `src/test/resources/features/planetTests.feature`.
 `TestRunner` selects that feature only, so teammates' unfinished features are not run.
-The scenarios use Selenium in headless Chrome; the browser window does not appear.
+The scenarios use one visible Chrome window for the full Cucumber run.
 
 ## Files
 
 - `steps/PlanetSteps.java` links feature wording to assertions and page actions.
-- `TestRunner.java` selects the planet feature and starts/closes a fresh Chrome session
-  for each scenario using Cucumber hooks.
-- `pom/PlanetariumPage.java` contains Planetarium page elements and Selenium actions,
-  including login, submitting planets, reading table rows, and deleting test planets.
-  Teammates can reuse the runner's browser hooks and add page objects for other features.
+- `TestRunner.java` selects the planet feature and tells Cucumber where steps and hooks live.
+- `hooks/Hooks.java` starts Chrome once before all scenarios and closes it after all
+  scenarios, as in the downloaded main branch. It creates the page manager.
+- `pom/PageObjectManager.java` provides the `Login` and `Home` page objects.
+- `pom/Login.java` is the unchanged login page object from the downloaded main branch.
+- `pom/Home.java` contains logged-in Planetarium actions: submitting planets,
+  reading table rows, deleting test planets, and logging out.
 - `application/Planetarium.jar` is the application under test.
 - `application/setup-reset.sql` recreates the sample SQLite database.
 

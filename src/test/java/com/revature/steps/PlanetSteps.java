@@ -1,7 +1,7 @@
 package com.revature.steps;
 
-import com.revature.TestRunner;
-import com.revature.pom.PlanetariumPage;
+import com.revature.hooks.Hooks;
+import com.revature.pom.Home;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -10,10 +10,14 @@ import static org.junit.Assert.*;
 
 /** Cucumber wording and assertions for the planet feature. */
 public class PlanetSteps {
-    private PlanetariumPage page() { return TestRunner.page(); }
+    private Home page() { return Hooks.pages.getHomePage(); }
 
     @Given("I log in as Batman")
-    public void login() { page().loginAsBatman(); }
+    public void login() {
+        Hooks.pages.getLoginPage().openLoginPage();
+        Hooks.pages.getLoginPage().login("Batman", "Iamthenight1939");
+        page().waitForBatmanHome();
+    }
 
     @When("I submit a planet named {string}")
     public void submitPlanet(String name) { page().submitPlanet(name); }
@@ -48,13 +52,18 @@ public class PlanetSteps {
     }
 
     @When("I log out and log in as Superman")
-    public void switchUser() { page().loginAsSuperman(); }
+    public void switchUser() {
+        page().logout();
+        Hooks.pages.getLoginPage().openLoginPage();
+        Hooks.pages.getLoginPage().login("Superman", "Iamop1938");
+        page().waitForHome();
+    }
 
     @Then("I should not see the planet named {string}")
     public void hiddenFromOtherUser(String name) {
         assertFalse("Another user's planet is visible", page().tableContains(name));
         // Restore Batman's login to remove the planet created by this scenario.
-        page().loginAsBatman();
+        login();
         page().deletePlanet(name);
     }
 
