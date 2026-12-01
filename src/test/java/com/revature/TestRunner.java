@@ -1,5 +1,6 @@
 package com.revature;
-import com.revature.pom.LoginPagePOM;
+import com.revature.pom.Login;
+import com.revature.pom.PageObjectManager;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.BeforeAll;
 import org.junit.platform.suite.api.ConfigurationParameter;
@@ -23,12 +24,12 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 
 public class TestRunner {
     public static WebDriver driver = null;
-    public static LoginPagePOM loginPage;
+    public static PageObjectManager pages;
 
     @BeforeAll
     public static void setup() {
         driver = new ChromeDriver();
-        loginPage = new LoginPagePOM(driver);
+        pages = new PageObjectManager(driver);
     }
 
     @AfterAll
