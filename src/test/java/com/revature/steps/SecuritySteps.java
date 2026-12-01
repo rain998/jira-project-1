@@ -1,6 +1,7 @@
 package com.revature.steps;
 
-import static com.revature.TestRunner.*;
+import static com.revature.hooks.Hooks.*;
+//import com.revature.pom.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
