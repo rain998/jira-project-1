@@ -1,7 +1,8 @@
+@SecurityRequirements
 Feature: Security Tests
   This feature covers the three security benchmarks in the SRS
 
-  # SID 1
+  @SID1
   Scenario Outline: Passwords should never be visible in plain text
     Given The user is on the login page
     When The user logs in with credentials: "<username>", "<password>"
@@ -10,7 +11,7 @@ Feature: Security Tests
     | username | password |
     | Batman | Iamthenight1939 |
 
-  # SID 2
+  @SID2
   Scenario Outline: Users should only be able to interact with resources they have added to the Planetarium
     Given The user is on the login page
     When The user logs in with credentials: "<username>", "<password>"
@@ -21,7 +22,7 @@ Feature: Security Tests
     | Superman | Iamop1938       | Earth  |
 
 
-  # SID 3
+  @SID3
   Scenario: Only logged in Users should be able to access the Planetarium home page
     Given The user is on the login page
     When The user attempts to access planetarium without logging in
