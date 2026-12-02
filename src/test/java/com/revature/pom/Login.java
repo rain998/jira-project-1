@@ -1,15 +1,20 @@
 package com.revature.pom;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class Login {
-    // Initializing driver
+    // Initializing driver and alert object
     private WebDriver driver;
-
+    private Alert alert;
 
     // Setting base URL
     private final String LOGIN_URL = "http://localhost:8080";
@@ -59,6 +64,18 @@ public class Login {
         this.enterUsername(username);
         this.enterPassword(password);
         this.clickSubmit();
+    }
+
+    // Getting the text from alert box (when invalid credentials are entered)
+    public String getAlertText() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        alert = wait.until(ExpectedConditions.alertIsPresent());
+        return alert.getText();
+    }
+
+    // Closing the alert box (when invalid credentials are entered)
+    public void clearAlertBox() {
+        alert.accept();
     }
 
     // Logging out (probably should be in the Home POM class)

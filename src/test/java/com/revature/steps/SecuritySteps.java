@@ -1,7 +1,6 @@
 package com.revature.steps;
 
 import static com.revature.hooks.Hooks.*;
-//import com.revature.pom.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -53,5 +52,11 @@ public class SecuritySteps {
                 () -> assertEquals("Planetarium Login", driver.getTitle()),
                 () -> assertTrue(driver.findElements(By.id("celestialTable")).isEmpty())
         );
+    }
+
+    @Then("The user should still be on the login page")
+    public void the_user_should_still_be_on_the_login_page() {
+        assertEquals("Invalid credentials", pages.getLoginPage().getAlertText());
+        pages.getLoginPage().clearAlertBox();
     }
 }

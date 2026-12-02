@@ -27,3 +27,14 @@ Feature: Security Tests
     Given The user is on the login page
     When The user attempts to access planetarium without logging in
     Then Login page should be displayed
+
+  # Testing invalid logins, so could technically be part of SID3
+  @SID3
+  Scenario Outline: Attempting to login with incorrect credentials
+    Given The user is on the login page
+    When The user logs in with credentials: "<username>", "<password>"
+    Then The user should still be on the login page
+    Examples:
+    | username | password |
+    | Matban | Iamthenight1939 |
+    | Batman | Iamthekite1939 |
