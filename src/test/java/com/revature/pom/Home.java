@@ -16,6 +16,7 @@ import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.List;   //MoonCount
 
 /** Selenium actions and page data for the logged-in Planetarium home page. */
 public class Home {
@@ -33,6 +34,25 @@ public class Home {
     @FindBy(id = "deleteInput") private WebElement deleteInput;
     @FindBy(id = "deleteButton") private WebElement deleteButton;
     @FindBy(id = "logoutButton") private WebElement logoutButton;
+
+
+    //Moon fields and actions
+    @FindBy(id = "moonNameInput" )
+    private WebElement moonNameInput;
+
+    @FindBy( id ="orbitedPlanetInput")
+    private WebElement orbitedPlanetInput;
+
+    @FindBy( id = "moonImageInput")
+    private WebElement moonImageInput;
+
+    @FindBy( id = "celestialTable") //Output Table - with Type, ID Name , Owner
+    private WebElement celestialTable;
+
+    @FindBy( className ="submit-button")
+    private WebElement submitMoonButton;
+
+
 
     public Home(WebDriver driver) {
         this.driver = driver;
@@ -150,4 +170,63 @@ public class Home {
         file.toFile().deleteOnExit();
         return file;
     }
+
+
+
+    //Moon Methods
+    public int moonCount(String moonName){
+        int count =0;
+        List<WebElement> rows = celestialTable.findElements(By.tagName("tr")); //table row Horizontal
+
+        for(WebElement row :  rows){
+            List<WebElement> cells = row.findElements(By.tagName("td")); //Table data cell
+            //Are there at least 3 columns in table
+            if(cells.size()>=3){
+
+                if(cells.get(0).getText().equals("moon") //Checks type-name (matching type to moon)
+                    && cells.get(2).getText().equals(moonName)){ //Checks if Name matches Given name
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+
+    //MOON - SIMULATE ACTIONS REAL USER
+    //Dropdown Selecting type (Moon/Planet) matches Moon
+    public void selectMoon(){
+        Select moonSelect = new Select(locationSelect);
+        moonSelect.selectByVisibleText("Moon");
+    }
+
+    public void enterMoonName(String moonName){
+        moonNameInput.clear();
+        moonNameInput.sendKeys(moonName);
+    }
+
+    public void enterOrbitedPlanet(String planetId){
+        orbitedPlanetInput.clear();
+        orbitedPlanetInput.sendKeys(planetId);
+    }
+
+    public void clickSubmitMoon(){
+        submitMoonButton.click();
+    }
+
+
+    public void submittMoon(String moonName){
+        selectMoon();
+        enterMoonName(moonName);
+        enterOrbitedPlanet("1");
+        clickSubmitMoon();
+        lastAlert = alertIfPresent();
+    }
+
+
+    public void waitForMoonCount(String moonName, int expectedCount) {
+        wait.until(d -> moonCount(moonName) == expectedCount);
+    }
+
+
 }
