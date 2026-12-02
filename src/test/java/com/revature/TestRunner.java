@@ -2,15 +2,14 @@ package com.revature;
 
 import org.junit.platform.suite.api.*;
 
-import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
-import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
+import static io.cucumber.core.options.Constants.GLUE_PROPERTY_NAME;
+import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 
-@Suite // tells JUnit this is the entry point for test suite
-@IncludeEngines("cucumber") // tells JUnit cucumber will be running one or more of these tests
-@SelectPackages("features") // tells JUnit where to find the tests
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature.steps,com.revature.hooks") // tells Cucumber where to find glue steps
-@ConfigurationParameter(
-        key = PLUGIN_PROPERTY_NAME,
-        value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml"
-) // makes CLI report easy to read, makes HTML report, and makes XML report
+/** Runs this branch's planet feature; Chrome setup lives in hooks/Hooks.java. */
+@Suite
+@IncludeEngines("cucumber")
+@SelectClasspathResource("features/planetTests.feature")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature.steps,com.revature.hooks")
+@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME,
+        value = "pretty, html:target/reports/cucumber-report.html, junit:target/reports/cucumber-report.xml")
 public class TestRunner {}
