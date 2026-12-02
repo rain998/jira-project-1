@@ -56,11 +56,13 @@ public class Home {
     }
 
     public void submitPlanet(String name) {
+        System.out.println("SUBMIT PLANET METHOD EXECUTED");
         rememberSubmission(name);
         choosePlanet();
         planetNameInput.sendKeys(name);
         driver.findElement(By.xpath("//button[normalize-space()='Submit Planet']")).click();
         lastAlert = alertIfPresent();
+        System.out.println("ALERT VALUE: " + lastAlert);
     }
 
     public void submitPlanetWithImage(String name, String format) throws Exception {
@@ -70,6 +72,7 @@ public class Home {
         planetImageInput.sendKeys(createImageFile(format).toString());
         driver.findElement(By.xpath("//button[normalize-space()='Submit Planet']")).click();
         lastAlert = alertIfPresent();
+
     }
 
     private void rememberSubmission(String name) {
