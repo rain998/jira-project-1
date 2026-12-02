@@ -53,6 +53,9 @@
             <artifactId>jackson-databind</artifactId>
             <version>3.3.0</version>
         </dependency>
+
+        <!-- Core Selenium Code -->
+        <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
