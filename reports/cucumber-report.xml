@@ -1,129 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Cucumber" time="15.676" tests="17" skipped="0" failures="1" errors="0" timestamp="2026-12-01T19:01:49.654798300Z">
-<testcase classname="User Registration" name="Validate username uniqueness - #1.1" time="0.646">
+<testsuite name="Cucumber" time="13.05" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-02T03:18:04.652576800Z">
+<testcase classname="Security Tests" name="Passwords should never be visible in plain text - #1.1" time="2.598">
 <system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "username01" and password: "Password123"..passed
-Then Username validation should be: "valid".................................passed
+Given The user is on the login page.........................................passed
+When The user logs in with credentials: "Batman", "Iamthenight1939".........passed
+Then The password should not be visible in the DOM: "Iamthenight1939".......passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username uniqueness - #1.2" time="10.389">
-<failure type="org.opentest4j.AssertionFailedError" message="expected: not &lt;null&gt;">
-<![CDATA[org.opentest4j.AssertionFailedError: expected: not <null>
-	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:336)
-	at com.revature.steps.RegistrationSteps.usernameValidationResult(RegistrationSteps.java:32)
-	at ✽.Username validation should be: "invalid"(classpath:features/registrationTests.feature:8)
-]]>
-</failure>
+<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.1" time="2.355">
 <system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "Batman" and password: "Password123"...passed
-Then Username validation should be: "invalid"...............................failed
+Given The user is on the login page.........................................passed
+When The user logs in with credentials: "Batman", "Iamthenight1939".........passed
+Then Other user resources should not be visible: "Mars".....................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.1" time="0.632">
+<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.2" time="2.423">
 <system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "Ab3_-" and password: "Password123"....passed
-Then Username validation should be: "valid".................................passed
+Given The user is on the login page.........................................passed
+When The user logs in with credentials: "Superman", "Iamop1938".............passed
+Then Other user resources should not be visible: "Earth"....................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.2" time="0.619">
+<testcase classname="Security Tests" name="Only logged in Users should be able to access the Planetarium home page" time="2.151">
 <system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "Ab3_-0000000000000000000000000" and password: "Password123"..passed
-Then Username validation should be: "valid".................................passed
+Given The user is on the login page.........................................passed
+When The user attempts to access planetarium without logging in.............passed
+Then Login page should be displayed.........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.3" time="0.114">
+<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.1" time="0.327">
 <system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "Ab3_" and password: "Password123".....passed
-Then Username validation should be: "invalid"...............................passed
+Given The user is on the login page.........................................passed
+When The user logs in with credentials: "Matban", "Iamthenight1939".........passed
+Then The user should still be on the login page.............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.4" time="0.116">
+<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.2" time="0.834">
 <system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "Ab3_-000000000000000000000000000" and password: "Password123"..passed
-Then Username validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate password length - #1.1" time="0.625">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with password: "Pass0" and username: "username02".....passed
-Then Password validation should be: "valid".................................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate password length - #1.2" time="0.631">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with password: "Password-_00000000000000000000" and username: "username03"..passed
-Then Password validation should be: "valid".................................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate password length - #1.3" time="0.104">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with password: "Pas0" and username: "username04"......passed
-Then Password validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate password length - #1.4" time="0.136">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with password: "Password00000000000000000000000" and username: "username05"..passed
-Then Password validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate username starts with a letter - #1.1" time="0.106">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "_InvalidUsername" and password: "Password123"..passed
-Then Username validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate username starts with a letter - #1.2" time="0.24">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "1InvalidUsername" and password: "Password123"..passed
-Then Username validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate password starts with a letter - #1.1" time="0.122">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with password: "_password" and username: "Username06"..passed
-Then Password validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate password starts with a letter - #1.2" time="0.101">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with password: "1password" and username: "Username07"..passed
-Then Password validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate allowed username characters - #1.1" time="0.102">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with username: "Username%" and password: "Password123"..passed
-Then Username validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate password requirements - #1.1" time="0.108">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with password: "Password-_0%" and username: "Username08"..passed
-Then Password validation should be: "invalid"...............................passed
-]]></system-out>
-</testcase>
-<testcase classname="User Registration" name="Validate password requirements - #1.2" time="0.098">
-<system-out><![CDATA[
-Given The registration system is available..................................passed
-When A user registers with password: "password" and username: "Username09"..passed
-Then Password validation should be: "invalid"...............................passed
+Given The user is on the login page.........................................passed
+When The user logs in with credentials: "Batman", "Iamthekite1939"..........passed
+Then The user should still be on the login page.............................passed
 ]]></system-out>
 </testcase>
 </testsuite>
