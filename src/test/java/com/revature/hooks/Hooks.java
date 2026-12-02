@@ -16,8 +16,8 @@ public class Hooks {
 
     @BeforeAll
     public static void setup() {
-        System.setProperty("webdriver.chrome.driver",
-                Path.of("drivers", "chromedriver-win64", "chromedriver.exe").toAbsolutePath().toString());
+        //System.setProperty("webdriver.chrome.driver",
+                //Path.of("drivers", "chromedriver-win64", "chromedriver.exe").toAbsolutePath().toString());
         driver = new ChromeDriver();
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
         driver.manage().window().maximize();
