@@ -1,34 +1,52 @@
 package com.revature.steps;
 
+import com.revature.hooks.Hooks;
+import com.revature.pom.Registration;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class RegistrationSteps {
+    private Registration registrationPage;
+    private String alertmessage;
     // Given statement about what we're testing
     @Given("The registration system is available")
     public void registrationSystemIsAvailable() {
-        System.out.println("Registration is available");
+        registrationPage = new Registration(Hooks.driver);
+        registrationPage.openRegistrationPage();
+        System.out.println("Registration page opened successfully.");
     }
 
     // Username tests
-    @When("A user registers with username: {string}")
-    public void usernameValidation(String username) {
-        System.out.println("Testing username: " + username);
+    @When("A user registers with username: {string} and password: {string}")
+    public void usernameValidation(String username,String password) {
+        System.out.println("\nTesting username: " + username);
+        alertmessage = registrationPage.Register(username,password);
     }
     @Then("Username validation should be: {string}")
     public void usernameValidationResult(String result) {
-        System.out.println("Expected username validation: " + result);
+
+        if (result.equalsIgnoreCase("valid")) {
+            assertNotNull(alertmessage, "Expected a registration success alert.");
+        } else {
+            assertNotNull(alertmessage, "Expected a username validation alert.");
+        }
     }
 
     // Password tests
-    @When("A user registers with password: {string}")
-    public void passwordValidation(String password) {
-        System.out.println("Testing password: " + password);
+    @When("A user registers with password: {string} and username: {string}")
+    public void passwordValidation(String username, String password) {
+        System.out.println("\nTesting password: " + password);
+        alertmessage = registrationPage.Register(username,password);
     }
 
     @Then("Password validation should be: {string}")
     public void passwordValidationResult(String result) {
-        System.out.println("Expected password validation: " + result);
+        if (result.equalsIgnoreCase("valid")) {
+            assertNotNull(alertmessage, "Expected a registration success alert.");
+        } else {
+            assertNotNull(alertmessage, "Expected a password validation alert.");
+        }
     }
 }
