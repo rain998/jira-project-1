@@ -71,9 +71,7 @@ public class Home {
         wait.until(d -> d.findElements(By.cssSelector("#celestialTable tr")).size() > 1);
     }
 
-    public void logout() {
-        logoutButton.click();
-    }
+    public void logout() { logoutButton.click(); }
 
     public void submitPlanet(String name) {
         rememberSubmission(name);
@@ -223,7 +221,113 @@ public class Home {
         lastAlert = alertIfPresent();
     }
 
+    // MID4 - Submit moon for a specified planet
+    public void submittMoon(String moonName, String planetId) {
+        selectMoon();
+        enterMoonName(moonName);
+        enterOrbitedPlanet(planetId);
+        clickSubmitMoon();
+        lastAlert = alertIfPresent();
+    }
 
+    public String moonOwner(String moonName) {
+
+        List<WebElement> rows =
+                celestialTable.findElements(By.tagName("tr"));
+
+        for (WebElement row : rows) {
+
+            List<WebElement> cells =
+                    row.findElements(By.tagName("td"));
+
+            if (cells.size() >= 4) {
+
+                if (cells.get(0).getText().equals("moon")
+                        && cells.get(2).getText().equals(moonName)) {
+
+                    return cells.get(3).getText();
+                }
+            }
+        }
+
+        return null;
+    }
+
+
+    //MID5
+    public String planetId(String planetName) {
+
+        List<WebElement> rows =
+                celestialTable.findElements(By.tagName("tr"));
+
+        for (WebElement row : rows) {
+            List<WebElement> cells =
+                    row.findElements(By.tagName("td"));
+
+            if (cells.size() >= 4) {
+                if (cells.get(0).getText().equals("planet")
+                        && cells.get(2).getText().equals(planetName)) {
+                    return cells.get(1).getText();
+                }
+            }
+        }
+        return null;
+    }
+
+
+    // MID6 and MID8 - Submit moon with an image
+// MID6 and MID8 - Submit moon with an image
+    public void submitMoonWithImage(String moonName, String format)
+            throws Exception {
+
+        selectMoon();
+        enterMoonName(moonName);
+        enterOrbitedPlanet("1");
+
+        moonImageInput.sendKeys(createImageFile(format).toString());
+
+        clickSubmitMoon();
+        lastAlert = alertIfPresent();
+    }
+
+
+    // MID6 and MID8 - Retrieve the associated moon image
+    public String moonImageSource(String moonName) {
+
+        List<WebElement> rows =
+                celestialTable.findElements(By.tagName("tr"));
+
+        for (WebElement row : rows) {
+
+            List<WebElement> cells =
+                    row.findElements(By.tagName("td"));
+
+            if (cells.size() >= 3) {
+
+                if (cells.get(0).getText().equals("moon")
+                        && cells.get(2).getText().equals(moonName)) {
+
+                    List<WebElement> images =
+                            row.findElements(By.tagName("img"));
+
+                    if (!images.isEmpty()) {
+                        return images.get(0).getAttribute("src");
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    //Waits until at least one moon with that name exists.
+    //MID6 and MID8
+    public void waitForMoon(String moonName) {
+        wait.until(d -> moonCount(moonName) > 0);
+    }
+
+    //Waits until the exact expected number of moons exists.
+    //MID1, MID2 and MID3
     public void waitForMoonCount(String moonName, int expectedCount) {
         wait.until(d -> moonCount(moonName) == expectedCount);
     }
