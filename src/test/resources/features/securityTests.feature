@@ -8,8 +8,8 @@ Feature: Security Tests
     When The user logs in with credentials: "<username>", "<password>"
     Then The password should not be visible in the DOM: "<password>"
     Examples:
-    | username | password |
-    | Batman | Iamthenight1939 |
+      | username | password |
+      | Batman | Iamthenight1939 |
 
   @SID2
   Scenario Outline: Users should only be able to interact with resources they have added to the Planetarium
@@ -17,9 +17,9 @@ Feature: Security Tests
     When The user logs in with credentials: "<username>", "<password>"
     Then Other user resources should not be visible: "<notMyPlanet>"
     Examples:
-    | username | password | notMyPlanet |
-    | Batman   | Iamthenight1939 | Mars |
-    | Superman | Iamop1938       | Earth  |
+      | username | password | notMyPlanet |
+      | Batman   | Iamthenight1939 | Mars |
+      | Superman | Iamop1938       | Earth  |
 
 
   @SID3
@@ -35,6 +35,6 @@ Feature: Security Tests
     When The user logs in with credentials: "<username>", "<password>"
     Then The user should still be on the login page
     Examples:
-    | username | password |
-    | Matban | Iamthenight1939 |
-    | Batman | Iamthekite1939 |
+      | username | password |
+      | Matban | Iamthenight1939 |
+      | Batman | Iamthekite1939 |
