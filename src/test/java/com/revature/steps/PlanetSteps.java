@@ -6,7 +6,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Cucumber wording and assertions for the planet feature. */
 public class PlanetSteps {
@@ -25,14 +25,16 @@ public class PlanetSteps {
     @Then("the planet submission should be {string} in the browser")
     public void checkSubmission(String expected) {
         if (expected.equals("valid")) {
-            assertTrue("Expected planet '" + page().submittedName() + "' to appear; alert: "
-                    + page().lastAlert(), page().newPlanetAppears());
-            assertNull("Unexpected error alert", page().lastAlert());
+            assertTrue(page().newPlanetAppears(),
+                    "Expected planet '" + page().submittedName() + "' to appear; alert: "
+                            + page().lastAlert());
+            assertNull(page().lastAlert(), "Unexpected error alert");
             page().deletePlanet(page().submittedName());
         } else if (expected.equals("invalid")) {
             // A rejected name must not create an additional table row.
-            assertEquals("Invalid planet should not be added", page().previousPlanetCount(),
-                    page().planetCount(page().submittedName()));
+            assertEquals(page().previousPlanetCount(),
+                    page().planetCount(page().submittedName()),
+                    "Invalid planet should not be added");
         } else {
             fail("Unknown expected result: " + expected);
         }
@@ -46,8 +48,9 @@ public class PlanetSteps {
 
     @Then("the duplicate planet should be rejected")
     public void duplicateRejected() {
-        assertEquals("Only one planet should be listed", 1,
-                page().planetCount(page().submittedName()));
+        assertEquals(1,
+                page().planetCount(page().submittedName()),
+                "Only one planet should be listed");
         page().deletePlanet(page().submittedName());
     }
 
@@ -61,7 +64,8 @@ public class PlanetSteps {
 
     @Then("I should not see the planet named {string}")
     public void hiddenFromOtherUser(String name) {
-        assertFalse("Another user's planet is visible", page().tableContains(name));
+        assertFalse(page().tableContains(name),
+                "Another user's planet is visible");
         // Restore Batman's login to remove the planet created by this scenario.
         login();
         page().deletePlanet(name);
@@ -80,12 +84,14 @@ public class PlanetSteps {
         }
         if (!expected.equals("valid")) fail("Unknown expected result: " + expected);
 
-        assertTrue("Expected planet '" + page().submittedName() + "' with an image to appear; alert: "
-                + page().lastAlert(), page().newPlanetAppears());
+        assertTrue(page().newPlanetAppears(),
+                "Expected planet '" + page().submittedName() + "' with an image to appear; alert: "
+                        + page().lastAlert());
         String source = page().planetImageSource(page().submittedName());
-        assertNotNull("Image source is missing", source);
-        assertTrue("Image data is missing", source.contains("base64,")
-                && !source.endsWith("base64,null") && source.length() > 40);
+        assertNotNull(source, "Image source is missing");
+        assertTrue(source.contains("base64,")
+                        && !source.endsWith("base64,null") && source.length() > 40,
+                "Image data is missing");
         page().deletePlanet(page().submittedName());
     }
 }
