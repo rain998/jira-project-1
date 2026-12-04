@@ -6,6 +6,11 @@ import io.cucumber.java.AfterAll;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.time.Duration;
 
 public class Hooks {
@@ -24,6 +29,32 @@ public class Hooks {
         driver.manage().window().maximize();
 
         pages = new PageObjectManager(driver);
+    }
+
+    // This hook resets the database before running the tests
+    @BeforeAll
+    public static void resetDatabase() {
+        try {
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:8080/reset"))
+                    .POST(HttpRequest.BodyPublishers.noBody())
+                    .build();
+
+            HttpResponse<String> response = client.send(
+                    request,
+                    HttpResponse.BodyHandlers.ofString()
+            );
+
+            if (response.statusCode() / 100 != 2)  {
+                throw new RuntimeException("Database reset failed: " + response.statusCode());
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Unable to communicate with the application.", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Database reset request was interrupted.", e);
+        }
     }
 
     @AfterAll
