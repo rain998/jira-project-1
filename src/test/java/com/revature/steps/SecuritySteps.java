@@ -25,7 +25,7 @@ public class SecuritySteps {
     @Then("The password should not be visible in the DOM: {string}")
     public void the_password_should_not_be_visible_in_the_dom(String password) {
         pages.getHomePage().waitForHome();
-        String xpath = "//*[text()='" + password + "']";
+        String xpath = "//*[contains(text(), '" + password + "')]";
         List<WebElement> check = driver.findElements(By.xpath(xpath));
         boolean result = check.isEmpty();
         pages.getHomePage().logout();
