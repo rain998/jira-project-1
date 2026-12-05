@@ -1,8 +1,9 @@
 package com.revature.hooks;
 
 import com.revature.pom.PageObjectManager;
-import io.cucumber.java.BeforeAll;
-import io.cucumber.java.AfterAll;
+import io.cucumber.java.*;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -11,12 +12,17 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.Duration;
 
 public class Hooks {
 
     public static WebDriver driver;
     public static PageObjectManager pages;
+    public static int screenshotCount;
+    public static String currentScenario;
 
     @BeforeAll
     public static void setup() {
@@ -67,6 +73,34 @@ public class Hooks {
         } finally {
             pages = null;
             driver = null;
+        }
+    }
+
+    // Screenshot setup before each scenario
+    @Before
+    public static void setupScreenshot(Scenario scenario) {
+        if (!scenario.getName().equalsIgnoreCase(currentScenario)) {
+            screenshotCount = 0;
+            currentScenario = scenario.getName();
+        }
+    }
+
+    // Capturing screenshot after each scenario if it failed
+    @After
+    public static void captureScreenshot(Scenario scenario) {
+        if (scenario.isFailed()) {
+            if (driver instanceof TakesScreenshot screenshotDriver) {
+                try {
+                    byte[] screenshot = screenshotDriver.getScreenshotAs(OutputType.BYTES); // saving screenshot as array
+                    Path directory = Paths.get("reports", "screenshots"); // getting /reports/screenshots path
+                    Files.createDirectories(directory); // creating the directory if it does not exist
+                    String filename = scenario.getName() + screenshotCount + ".png"; // creating filename
+                    Path screenshotPath = directory.resolve(filename); // combining path with filename
+                    Files.write(screenshotPath, screenshot); // saving the screenshot
+                } catch (IOException e) {
+                    System.out.println("Error saving screenshot. " + e.getMessage());
+                }
+            }
         }
     }
 }
