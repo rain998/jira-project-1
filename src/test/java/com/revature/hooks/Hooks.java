@@ -71,7 +71,9 @@ public class Hooks {
             System.out.println(e.getMessage());
         }
     }
+
     // This hook stops the application after tests run
+    @AfterAll
     public static void stopApp() {
         if (appProcess.isAlive()) {
             appProcess.destroy(); // stops the app
