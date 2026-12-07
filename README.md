@@ -1,5 +1,6 @@
 # Test Reports
-## User Story: User Registration
+## User Acceptance Test Report
+User Story: User Registration
 UAT Score: 3 – Good
 The registration process was generally intuitive and easy to use. Users can navigate to the registration page, enter a username and password, and submit the form without unnecessary steps. The application provides a straightforward experience, and successful registration confirms that the account has been created. During testing, the unique username validation test revealed a minor issue: when attempting to register with a username that already exists, the application did not display the expected alert message. Although the duplicate username test did not produce the expected user feedback, the registration functionality otherwise worked as intended. The interface is functional and sufficiently clear, but improved feedback for invalid registration attempts would make the experience more user-friendly and inspire greater confidence.
 
@@ -37,7 +38,7 @@ Actions Performed:
 4.	Inspected the DOM using XPath to determine whether Batman's password was exposed anywhere on the page.
 5.	Reviewed the login POST request log to inspect the request body and API response.
 
-Expected Result: Passwords should not be visibly exposed in the application's interface or returned in plaintext through API responses.
+Expected Result: Passwords should not be visible in the application interface or returned in plaintext in API responses.
 
 Actual Result:
 -	Passwords were not observed in plaintext in the inspected DOM elements.
@@ -94,3 +95,46 @@ Actual Result:
 - No unauthorized access to the protected resources was observed.
 
 Conclusion: The application passed this security requirement. Authentication checks successfully prevented unauthenticated access to the protected home page and API endpoints.
+
+## Defect Report
+DEF-001: PNG uploads for moons and planets 
+
+Status: Fail
+
+Objective: Verify that moons and planets can be created with a JPEG or PNG image. Will reject unfamiliar formats. 
+
+Actions Performed:
+1. Logged into the application.
+2. Selected “Moon” in the drop-down. Entered a name and planet ID. Attached a .png file and clicked Submit.
+3. Selected Planet in the drop-down. Entered the planet name. Attached a '.png' file and clicked Submit. 
+4. Repeat submissions with different image formats.
+
+Expected Result: PNG is supported. Moons and planets should be created and appear in the table. Unsupported formats should be rejected. 
+
+Actual Result: 
+- Neither the new moon nor the new planet was added to the table. And no error alert appeared. 
+- The database has no new moon row, causing the moon not to be saved. 
+- JPEG uploads 
+
+Conclusion: Application failed to meet the PNG image requirement for the moon and planet. 
+
+---
+
+DEF-002: Registering with an existing username gives no error message
+
+Status: Fail
+
+Objective: Verify that usernames must be unique and that the user is told when the username is taken. 
+
+Actions Performed:
+1. Open the registration page.
+2. Enter a reused username and password.
+3. Click Create.
+
+Expected Result: The registration should be rejected and an error message informing the user that the username is already taken. 
+
+Actual Result: 
+- No alert appears.
+- Test validate username uniqueness fails. 
+
+Conclusion: The application failed to meet the user feedback expectation. The user receives no feedback even after the backend rejects the requests correctly. 
