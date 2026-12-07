@@ -77,9 +77,4 @@ public class Login {
     public void clearAlertBox() {
         alert.accept();
     }
-
-    // Logging out (probably should be in the Home POM class)
-    public void logout() {
-        driver.findElement(By.id("logoutButton")).click();
-    }
 }
