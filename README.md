@@ -9,12 +9,12 @@ Although the login process allows users to successfully authenticate and access 
 
 
 User Story: View Planets and Moons
-UAT Score: 4 – Exceptional
+UAT Score: 3 – Good
 The Planetarium makes it easy for users to view the planets and moons they have added. The information is presented clearly, allowing users to review their findings without unnecessary navigation or complicated steps. The interface provides an intuitive experience, and the ability to access previously added information makes tracking discoveries convenient. The viewing functionality worked as intended during testing, providing a smooth and reliable experience that meets the user's expectations.
 
 
 User Story: Add New Planets and Moons
-UAT Score: 4 – Exceptional
+UAT Score: 3 – Good
 The process of adding new planets and moons is intuitive and straightforward. Users can enter the necessary information and submit their findings without difficulty. The application successfully adds new entries to the Planetarium and makes them available for users to view. The workflow is easy to follow, and the interface provides a convenient way to update personal findings. The functionality worked as intended during testing and provides an excellent user experience.
 
 
