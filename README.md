@@ -21,8 +21,8 @@ The process of adding new planets and moons is intuitive and straightforward. Us
 
 
 User Story: Remove Planets and Moons
-UAT Score: 4 – Exceptional
-The application provides a straightforward way for users to remove planets and moons from their Planetarium. The removal process is easy to understand and allows users to correct or update their findings without unnecessary complications. During testing, the application successfully removed the selected entries, and the changes were reflected in the Planetarium. The workflow is intuitive, efficient, and fulfills its intended purpose, providing an excellent user experience.
+UAT Score: 2 – Ok
+The application provides a straightforward way for users to remove planets and moons from their Planetarium. The removal process is easy to understand and allows users to correct or update their findings without unnecessary complications. During testing, the application successfully removed the selected entries, and the changes were reflected in the Planetarium. The workflow is intuitive, efficient, and fulfills its intended purpose, providing an excellent user experience. However, there is a major security issue where users can delete other users' planets and moons.
 
 ## Security Test Report
 SEC-001: Passwords Never Visible in Plaintext
