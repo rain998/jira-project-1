@@ -54,6 +54,7 @@ public class Hooks {
         try {
             // Start the application
             ProcessBuilder process = new ProcessBuilder("java", "-jar", "application/Planetarium.jar");
+            process.environment().put("ENVIRONMENT", "test");
             process.inheritIO();
             appProcess = process.start();
 
