@@ -1,12 +1,10 @@
-package com.revature.steps;
+package com.revature.systemTests.steps;
 
-import com.revature.hooks.Hooks;
+import com.revature.systemTests.hooks.Hooks;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
 
 public class MoonSteps {
 

@@ -1,4 +1,4 @@
-package com.revature;
+package com.revature.systemTests;
 
 import org.junit.platform.suite.api.*;
 
