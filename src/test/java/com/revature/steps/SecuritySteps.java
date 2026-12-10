@@ -24,20 +24,22 @@ public class SecuritySteps {
 
     @Then("The password should not be visible in the DOM: {string}")
     public void the_password_should_not_be_visible_in_the_dom(String password) {
-        String xpath = "//*[text()='" + password + "']";
+        pages.getHomePage().waitForHome();
+        String xpath = "//*[contains(text(), '" + password + "')]";
         List<WebElement> check = driver.findElements(By.xpath(xpath));
         boolean result = check.isEmpty();
-        pages.getLoginPage().logout();
+        pages.getHomePage().logout();
         assertTrue(result);
 
     }
 
     @Then("Other user resources should not be visible: {string}")
     public void other_user_resources_should_not_be_visible(String planet) {
+        pages.getHomePage().waitForHome();
         String xpath = "//td[text()='" + planet + "']";
         List<WebElement> check = driver.findElements(By.xpath(xpath));
         boolean result = check.isEmpty();
-        pages.getLoginPage().logout();
+        pages.getHomePage().logout();
         assertTrue(result);
     }
 

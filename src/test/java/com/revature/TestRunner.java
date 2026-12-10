@@ -11,5 +11,5 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @SelectClasspathResource("features")
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature.steps,com.revature.hooks")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME,
-        value = "pretty, html:target/reports/cucumber-report.html, junit:target/reports/cucumber-report.xml")
+        value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class TestRunner {}

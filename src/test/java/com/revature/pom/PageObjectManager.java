@@ -1,9 +1,14 @@
 package com.revature.pom;
 
 import org.openqa.selenium.WebDriver;
-
-/** One place to create page objects for a browser session. */
+/*
+    I used this class as a manager for all of the POMs.
+    As the POM class files are created, they can be added here
+    without being added to the TestRunner
+ */
 public class PageObjectManager {
+    // POM objects go here
+    //private final Registration registrationPage;
     private final Login loginPage;
     private final Home homePage;
 
@@ -14,6 +19,15 @@ public class PageObjectManager {
     }
 
     // Getters will return the object to be used
-    public Login getLoginPage() { return loginPage; }
-    public Home getHomePage() { return homePage; }
+    //    public Registration getRegistrationPage() {return registrationPage;}
+    public Login getLoginPage() {
+        return loginPage;
+    }
+    public Home getHomePage() {return homePage;}
 }
+
+/*
+    To use the PageObjectManager, use the statement
+    pages.<getThePageYouAreLookingFor>().method();
+ */
+
