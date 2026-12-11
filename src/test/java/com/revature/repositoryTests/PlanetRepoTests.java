@@ -6,10 +6,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import static com.revature.planetarium.utility.test.Utility.resetTestDatabase;
 
 
 public class PlanetRepoTests {
@@ -20,6 +22,13 @@ public class PlanetRepoTests {
     public void setup() {
         // Initializing the planet class before each test
         planet = new PlanetDaoImp();
+
+        // Resetting the database
+        try {
+            resetTestDatabase();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     // Tests for Planet Retrieval for User (TE-64)
