@@ -1,25 +1,27 @@
 package com.revature;
 
 
-import com.revature.Repository_Tests.moonRepoTests;
-import com.revature.Repository_Tests.planetRepoTests;
-import com.revature.Repository_Tests.userRepoTests;
-import com.revature.Service_Tests.moonServiceTests;
-import com.revature.Service_Tests.planetServiceTests;
-import com.revature.Service_Tests.userServiceTests;
+import com.revature.repositoryTests.*;
+import com.revature.apiTests.*;
+import com.revature.serviceTests.*;
+
 import io.cucumber.java.eo.Se;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
 
 @Suite
 @SelectClasses({
-        userRepoTests.class,
-        moonRepoTests.class,
-        planetRepoTests.class,
+        UserRepoTests.class,
+        MoonRepoTests.class,
+        PlanetRepoTests.class,
 
-        userServiceTests.class,
-        moonServiceTests.class,
-        planetServiceTests.class
+        UserServiceTests.class,
+        MoonServiceTests.class,
+        PlanetServiceTests.class,
+
+        UserAPITests.class,
+        MoonAPITests.class,
+        PlanetAPITests.class
 })
 public class TestSuite {
 }
