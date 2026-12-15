@@ -1,6 +1,6 @@
-package com.revature.hooks;
+package com.revature.systemTests.hooks;
 
-import com.revature.pom.PageObjectManager;
+import com.revature.systemTests.pom.PageObjectManager;
 import io.cucumber.java.*;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;

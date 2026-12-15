@@ -1,4 +1,4 @@
-package com.revature.pom;
+package com.revature.systemTests.pom;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.Alert;

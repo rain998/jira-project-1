@@ -1,6 +1,6 @@
-package com.revature.steps;
+package com.revature.systemTests.steps;
 
-import static com.revature.hooks.Hooks.*;
+import static com.revature.systemTests.hooks.Hooks.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
