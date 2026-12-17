@@ -1,4 +1,4 @@
 package com.revature.Service_Tests;
 
-public class planetServiceTests {
+public class UserServiceTests {
 }

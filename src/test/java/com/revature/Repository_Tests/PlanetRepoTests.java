@@ -1,4 +1,4 @@
 package com.revature.Repository_Tests;
 
-public class moonRepoTests {
+public class PlanetRepoTests {
 }

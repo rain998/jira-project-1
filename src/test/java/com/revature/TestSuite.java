@@ -1,9 +1,9 @@
 package com.revature;
 
 
-import com.revature.repositoryTests.*;
+import com.revature.Repository_Tests.*;
 import com.revature.apiTests.*;
-import com.revature.serviceTests.*;
+import com.revature.Service_Tests.*;
 
 import io.cucumber.java.eo.Se;
 import org.junit.platform.suite.api.SelectClasses;
