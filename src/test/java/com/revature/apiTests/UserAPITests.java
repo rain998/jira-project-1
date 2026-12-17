@@ -1,36 +1,15 @@
 package com.revature.apiTests;
 
-import com.revature.planetarium.utility.test.Utility;
-import com.revature.systemTests.hooks.Hooks;
-import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvFileSource;
 import org.junit.jupiter.params.provider.CsvSource;
 import io.restassured.filter.session.SessionFilter;
-
 import static io.restassured.RestAssured.given;
-import static io.restassured.RestAssured.sessionId;
 import static org.hamcrest.Matchers.*;
 
-public class UserAPITests {
-    @BeforeAll
-    static void setup(){
-        RestAssured.baseURI ="http://localhost:8080";
-        Hooks.startApp();
-    }
-    @BeforeEach
-    void resetDB() throws Exception{
-        Utility.resetTestDatabase();
-    }
-    @AfterAll
-    static void stop(){
-        Hooks.stopApp();
-    }
+public class UserAPITests extends APITestBase{
+
 
     @Test
     void loginWithValidCredentials(){
