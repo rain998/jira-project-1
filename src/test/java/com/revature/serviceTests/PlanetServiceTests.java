@@ -17,6 +17,8 @@ import org.mockito.Mock;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
@@ -138,5 +140,180 @@ public class PlanetServiceTests {
         }
     }
 
-    // You can add more tests below
+    // Tests for Planet Retrieval for User (TE-77)----------------------------------------------------------------------
+    @Test
+    public void happyPlanetRetrievalForUser() {
+        // Initializing test data
+        List<Planet> planets = new ArrayList<>();
+        Planet testPlanet = new Planet(1, "Earth", 1);
+        planets.add(testPlanet);
+
+        // User ID to test for
+        final int OWNER_ID = 1;
+
+        try {
+
+            // Mocking readPlanetsByOwner to return a Planet within an ArrayList
+            Mockito.when(planetDao.readPlanetsByOwner(OWNER_ID)).thenReturn(planets);
+
+            // Calling the method
+            var response = planetService.selectByOwner(OWNER_ID);
+
+            // Asserting Planet object is returned inside an ArrayList
+            Assertions.assertInstanceOf(ArrayList.class, response, "Expected response to be an ArrayList");
+            Assertions.assertFalse(response.isEmpty(), "Expected response to contain an element");
+            Assertions.assertInstanceOf(Planet.class, response.getFirst(), "Expected response to contain Planet objects");
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
+        }
+    }
+
+    @Test
+    public void sadPlanetRetrievalForUser() {
+        // User ID to test for
+        final int OWNER_ID = 103;
+
+        try {
+            // Mocking readPlanetsByOwner to return an empty List
+            Mockito.when(planetDao.readPlanetsByOwner(OWNER_ID)).thenReturn(List.of());
+
+            // Calling the method
+            var response = planetService.selectByOwner(OWNER_ID);
+
+            // Asserting an empty List object returned
+            Assertions.assertInstanceOf(List.class, response, "Expected response to be a List");
+            Assertions.assertTrue(response.isEmpty(), "Expected response to be empty");
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
+        }
+    }
+
+    // Tests for Planet Deletion (TE-78)--------------------------------------------------------------------------------
+    @Test
+    public void happyPlanetDeletion() {
+        // Initializing test data
+        final int OWNER_ID = 1;
+        final String PLANET_NAME = "Earth";
+        List<Planet> planetList = new ArrayList<>();
+        Planet testPlanet = new Planet(1, "Earth", 1);
+        planetList.add(testPlanet);
+
+        try {
+            // Mocking readPlanetsByOwner to return a planet within an ArrayList
+            Mockito.when(planetDao.readPlanetsByOwner(OWNER_ID)).thenReturn(planetList);
+            // Mocking deletePlanet to return true (simulating the planet has successfully been removed from database)
+            Mockito.when(planetDao.deletePlanet(PLANET_NAME)).thenReturn(true);
+
+            // Calling the method
+            var response = planetService.deletePlanet(OWNER_ID, PLANET_NAME);
+
+            // Asserting the response is true
+            Assertions.assertTrue(response, "Expected response to be true");
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
+        }
+    }
+
+    // This tests for planet name not existing
+    @Test
+    public void sadPlanetDeletion1() {
+        // Initializing test data
+        final int OWNER_ID = 1;
+        final String PLANET_NAME = "Jakku";
+        List<Planet> planetList = new ArrayList<>();
+        Planet testPlanet = new Planet(1, "Earth", 1);
+        planetList.add(testPlanet);
+
+        try {
+            // Mocking readPlanetsByOwner to return an ArrayList of Planets
+            Mockito.when(planetDao.readPlanetsByOwner(OWNER_ID)).thenReturn(planetList);
+
+            // Asserting a PlanetFail exception is thrown when the method is called
+            PlanetFail exception = Assertions.assertThrows(
+                    PlanetFail.class,
+                    () -> planetService.deletePlanet(OWNER_ID, PLANET_NAME)
+            );
+            // Asserting the error message is correct
+            Assertions.assertEquals("Invalid planet name", exception.getMessage());
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
+        }
+    }
+
+    // This tests for invalid planet ownership
+    @Test
+    public void sadPlanetDeletion2() {
+        // Initializing test data
+        final int OWNER_ID = 1;
+        final String PLANET_NAME = "Mars";
+        List<Planet> planetList = new ArrayList<>();
+        Planet testPlanet = new Planet(2, "Mars", 2);
+        planetList.add(testPlanet);
+
+        try {
+            // Mocking readPlanetsByOwner to return an ArrayList of Planets
+            Mockito.when(planetDao.readPlanetsByOwner(OWNER_ID)).thenReturn(planetList);
+
+            // Asserting a PlanetFail exception is thrown when the method is called
+            PlanetFail exception = Assertions.assertThrows(
+                    PlanetFail.class,
+                    () -> planetService.deletePlanet(OWNER_ID, PLANET_NAME)
+            );
+            // Asserting the error message is correct
+            Assertions.assertEquals("Invalid planet name", exception.getMessage());
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
+        }
+    }
+
+    // This tests for all validations passing but DAO returning false
+    @Test
+    public void sadPlanetDeletion3() {
+        // Initializing test data
+        final int OWNER_ID = 1;
+        final String PLANET_NAME = "Earth";
+        List<Planet> planetList = new ArrayList<>();
+        Planet testPlanet = new Planet(1, "Earth", 1);
+        planetList.add(testPlanet);
+
+        try {
+            // Mocking readPlanetsByOwner to return an ArrayList of Planets
+            Mockito.when(planetDao.readPlanetsByOwner(OWNER_ID)).thenReturn(planetList);
+            // Mocking deletePlanet to return true (simulating the planet has successfully been removed from database)
+            Mockito.when(planetDao.deletePlanet(PLANET_NAME)).thenReturn(false);
+
+            // Asserting a PlanetFail exception is thrown when the method is called
+            PlanetFail exception = Assertions.assertThrows(
+                    PlanetFail.class,
+                    () -> planetService.deletePlanet(OWNER_ID, PLANET_NAME)
+            );
+            // Asserting the error message is correct
+            Assertions.assertEquals("Could not delete the planet", exception.getMessage());
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
+        }
+    }
+
+    // This tests for the owner not existing (edge case)
+    @Test
+    public void sadPlanetDeletion4() {
+        // Initializing test data
+        final int OWNER_ID = 103;
+        final String PLANET_NAME = "ZDR";
+
+        try {
+            // Mocking readPlanetsByOwner to return an empty List
+            Mockito.when(planetDao.readPlanetsByOwner(OWNER_ID)).thenReturn(List.of());
+
+            // Asserting a PlanetFail exception is thrown when the method is called
+            PlanetFail exception = Assertions.assertThrows(
+                    PlanetFail.class,
+                    () -> planetService.deletePlanet(OWNER_ID, PLANET_NAME)
+            );
+            // Asserting the error message is correct
+            Assertions.assertEquals("Invalid planet name", exception.getMessage());
+        } catch (SQLException e) {
+            Assertions.fail("A SQLException occurred. Planet DAO was not properly stubbed.");
+        }
+    }
 }
