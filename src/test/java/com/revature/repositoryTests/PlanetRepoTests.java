@@ -100,4 +100,124 @@ public class PlanetRepoTests {
             Assertions.fail("SQLException occurred. " + e.getMessage());
         }
     }
+
+    // TE-63: A valid planet is saved and returned with an ID.
+    @Test
+    public void happyPlanetCreation() throws SQLException {
+        String name = "P".repeat(30); // Exactly at the maximum boundary
+        Planet newPlanet = new Planet(0, name, 1);
+
+        Optional<Planet> result = planet.createPlanet(newPlanet);
+
+        Assertions.assertTrue(result.isPresent(), "30-character name should be accepted");
+        Assertions.assertTrue(result.get().getPlanetId() > 0, "Created planet should have an ID");
+        Assertions.assertEquals(name, result.get().getPlanetName(), "Returned planet should have the submitted name");
+        Assertions.assertEquals(1, result.get().getOwnerId(), "Returned planet should have the submitted owner ID");
+
+        // Check the database, not only the returned object.
+        Optional<Planet> saved = planet.readPlanet(name);
+        Assertions.assertTrue(saved.isPresent(), "Planet should be saved in the database");
+        Assertions.assertEquals(result.get().getPlanetId(),
+                saved.get().getPlanetId(), "Saved planet ID should match the returned ID");
+    }
+
+    // TE-63: A one-character name is the shortest valid planet name.
+    @Test
+    public void happyPlanetCreationOneCharacterName() throws SQLException {
+        String name = "P";
+        Planet newPlanet = new Planet(0, name, 1);
+
+        Optional<Planet> created = planet.createPlanet(newPlanet);
+
+        Assertions.assertTrue(created.isPresent(), "One-character name should be accepted");
+        Assertions.assertTrue(created.get().getPlanetId() > 0, "Created planet should have an ID");
+        Assertions.assertEquals(name, created.get().getPlanetName(), "Returned planet should have the submitted name");
+        Assertions.assertEquals(1, created.get().getOwnerId(), "Returned planet should have the submitted owner ID");
+
+        // Check the database, not only the returned object.
+        Optional<Planet> saved = planet.readPlanet(name);
+        Assertions.assertTrue(saved.isPresent(), "Planet should be saved in the database");
+        Assertions.assertEquals(created.get().getPlanetId(),
+                saved.get().getPlanetId(), "Saved planet ID should match the returned ID");
+    }
+
+    // TE-63: An empty name is below the minimum length and must be rejected.
+    @Test
+    public void sadPlanetCreationEmptyName() throws SQLException {
+        SQLException error = Assertions.assertThrows(SQLException.class,
+                () -> planet.createPlanet(new Planet(0, "", 1)));
+
+        Assertions.assertTrue(error.getMessage().contains("name_length_check"));
+        Assertions.assertTrue(planet.readPlanet("").isEmpty(), "Invalid planet should not be saved");
+    }
+
+    // TE-63: Spaces are permitted characters, even when the whole name is spaces.
+    @Test
+    public void happyPlanetCreationSpacesOnlyName() throws SQLException {
+        String name = "     ";
+        Planet newPlanet = new Planet(0, name, 1);
+
+        Optional<Planet> created = planet.createPlanet(newPlanet);
+
+        Assertions.assertTrue(created.isPresent(), "Spaces-only name should be accepted");
+        Assertions.assertTrue(created.get().getPlanetId() > 0, "Created planet should have an ID");
+        Assertions.assertEquals(name, created.get().getPlanetName(), "Returned planet should have the submitted name");
+        Assertions.assertEquals(1, created.get().getOwnerId(), "Returned planet should have the submitted owner ID");
+
+        // Check the database, not only the returned object.
+        Optional<Planet> saved = planet.readPlanet(name);
+        Assertions.assertTrue(saved.isPresent(), "Planet should be saved in the database");
+        Assertions.assertEquals(created.get().getPlanetId(),
+                saved.get().getPlanetId(), "Saved planet ID should match the returned ID");
+    }
+
+    // TE-63: A name already in the database must be rejected.
+    @Test
+    public void sadPlanetCreationDuplicateName() {
+        Planet duplicate = new Planet(0, "Earth", 1);
+
+        SQLException error = Assertions.assertThrows(
+                SQLException.class,
+                () -> planet.createPlanet(duplicate)
+        );
+
+        Assertions.assertTrue(error.getMessage().toLowerCase()
+                .contains("unique"));
+    }
+
+    // TE-63: A name over 30 characters must be rejected.
+    @Test
+    public void sadPlanetCreationNameTooLong() {
+        Planet tooLong = new Planet(0, "P".repeat(31), 1);
+
+        SQLException error = Assertions.assertThrows(
+                SQLException.class,
+                () -> planet.createPlanet(tooLong)
+        );
+
+        Assertions.assertTrue(error.getMessage()
+                .contains("name_length_check"));
+    }
+
+    // TE-66: Deleting an existing planet removes its database row.
+    @Test
+    public void happyPlanetDeletion() throws SQLException {
+        String name = "PlanetToDelete";
+        Optional<Planet> created =
+                planet.createPlanet(new Planet(0, name, 1));
+        Assertions.assertTrue(created.isPresent());
+
+        boolean deleted = planet.deletePlanet(name);
+
+        Assertions.assertTrue(deleted);
+        Assertions.assertTrue(planet.readPlanet(name).isEmpty());
+    }
+
+    // TE-66: Deleting a name that is not present returns false.
+    @Test
+    public void sadPlanetDeletionNameNotFound() throws SQLException {
+        boolean deleted = planet.deletePlanet("NoSuchPlanet");
+
+        Assertions.assertFalse(deleted);
+    }
 }
