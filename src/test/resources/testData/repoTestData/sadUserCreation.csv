@@ -1,0 +1,15 @@
+username,password,errorMessage
+,DefaultPassw0rd,NOT NULL constraint failed: users.username
+Batman,DefaultPassw0rd,UNIQUE constraint failed: users.username
+Ab3_,DefaultPassw0rd,CHECK constraint failed: username_length_check
+Ab3_-000000000000000000000000000,DefaultPassw0rd,CHECK constraint failed: username_length_check
+_InvalidUsername,DefaultPassw0rd,CHECK constraint failed: username_character_check
+InvalidUsern@me,DefaultPassw0rd,CHECK constraint failed: username_character_check
+DefaultUsername,,NOT NULL constraint failed: users.password
+DefaultUsername,Pas0,CHECK constraint failed: password_length_check
+DefaultUsername,Password00000000000000000000000,CHECK constraint failed: password_length_check
+DefaultUsername,PASSW0RD,CHECK constraint failed: password_character_check
+DefaultUsername,passw0rd,CHECK constraint failed: password_character_check
+DefaultUsername,Password,CHECK constraint failed: password_character_check
+DefaultUsername,_Passw0rd,CHECK constraint failed: password_character_check
+DefaultUsername,Passw0rd%,CHECK constraint failed: password_character_check
