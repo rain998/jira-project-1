@@ -48,8 +48,8 @@ public class UserAPITests extends APITestBase{
     }
     @ParameterizedTest
     @CsvSource({
-            "Thisusernameiswayyyyyyyyyytolong,Password123,Invalid username",
-            "Newuser99,Thispasswordiswayyyyyyytoolong, Invalid password",
+            "Thisusernameiswayyyyyyyyyyyyyyyytolong,Password123,Invalid username",
+            "Newuser99,Thispasswordiswayyyyyyyyyyyyyyytoolong123, Invalid password",
             "%NewUser2, Password123, Invalid username",
             "NewUser3, %Password123, Invalid password"
     })
