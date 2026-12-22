@@ -13,15 +13,15 @@ import org.junit.platform.suite.api.Suite;
 @SelectClasses({
         //UserRepoTests.class,
         //MoonRepoTests.class,
-        //PlanetRepoTests.class,
+       // PlanetRepoTests.class,
 
-       // UserServiceTests.class,
-        //MoonServiceTests.class,
+        UserServiceTests.class,
+       //MoonServiceTests.class,
         //PlanetServiceTests.class,
 
-        UserAPITests.class,
+       // UserAPITests.class,
         //MoonAPITests.class,
-        //PlanetAPITests.class
+       // PlanetAPITests.class
 })
 public class TestSuite {
 }
