@@ -1,0 +1,4 @@
+name,expectedMessage
+'',Invalid moon name
+ABCDEFGHIJKLMNOPQRSTUVWXYZABCDE,Invalid moon name
+Bad!,Invalid moon name
