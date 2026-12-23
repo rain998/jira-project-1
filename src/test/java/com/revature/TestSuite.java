@@ -11,12 +11,12 @@ import org.junit.platform.suite.api.Suite;
 
 @Suite
 @SelectClasses({
-        //UserRepoTests.class,
+        UserRepoTests.class,
         MoonRepoTests.class,
         PlanetRepoTests.class,
 
         UserServiceTests.class,
-        //MoonServiceTests.class,
+        MoonServiceTests.class,
         PlanetServiceTests.class,
 
         UserAPITests.class,
