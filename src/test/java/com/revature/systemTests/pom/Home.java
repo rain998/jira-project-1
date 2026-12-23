@@ -71,16 +71,16 @@ public class Home {
         wait.until(d -> d.findElements(By.cssSelector("#celestialTable tr")).size() > 1);
     }
 
-    public void logout() { logoutButton.click(); }
+    public void logout() {
+        logoutButton.click();
+    }
 
     public void submitPlanet(String name) {
-        System.out.println("SUBMIT PLANET METHOD EXECUTED");
         rememberSubmission(name);
         choosePlanet();
         planetNameInput.sendKeys(name);
         driver.findElement(By.xpath("//button[normalize-space()='Submit Planet']")).click();
         lastAlert = alertIfPresent();
-        System.out.println("ALERT VALUE: " + lastAlert);
     }
 
     public void submitPlanetWithImage(String name, String format) throws Exception {
@@ -90,7 +90,6 @@ public class Home {
         planetImageInput.sendKeys(createImageFile(format).toString());
         driver.findElement(By.xpath("//button[normalize-space()='Submit Planet']")).click();
         lastAlert = alertIfPresent();
-
     }
 
     private void rememberSubmission(String name) {
@@ -287,7 +286,7 @@ public class Home {
         enterMoonName(moonName);
         enterOrbitedPlanet("1");
 
-        moonImageInput.sendKeys(createImageFile(format).toString());
+        moonImageInput.sendKeys(createMoonImageFile(format).toString());
 
         clickSubmitMoon();
         lastAlert = alertIfPresent();
@@ -321,6 +320,18 @@ public class Home {
         }
 
         return null;
+    }
+
+    //Generate Moon Image
+    private Path createMoonImageFile(String format) throws Exception {
+        BufferedImage image = new BufferedImage(100, 100, BufferedImage.TYPE_INT_RGB);
+        String extension = format.equals("JPEG") ? "jpg" : format.toLowerCase();
+        Path file = Files.createTempFile("moon-", "." + extension);
+        if (!ImageIO.write(image, extension, file.toFile())) {
+            throw new IllegalArgumentException("Unsupported image format: " + format);
+        }
+        file.toFile().deleteOnExit();
+        return file;
     }
 
     //Waits until at least one moon with that name exists.
