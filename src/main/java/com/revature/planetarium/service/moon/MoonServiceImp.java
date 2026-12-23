@@ -67,6 +67,7 @@ public class MoonServiceImp implements MoonService {
     @Override
     public boolean deleteMoon(String name) {
         boolean deleted = false;
+
         try{
             deleted = moonDao.deleteMoon(name);
             if (deleted) {

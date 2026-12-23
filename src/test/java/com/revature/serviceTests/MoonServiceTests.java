@@ -142,4 +142,15 @@ public class MoonServiceTests {
         MoonFail error = Assertions.assertThrows(MoonFail.class, () -> moonService.deleteMoon("Luna"));
         Assertions.assertEquals("Moon delete failed, please try again", error.getMessage());
     }
+    // Spec: a user can't delete a moon they don't own.
+// EXPECTED TO FAIL: deleteMoon never checks who owns the moon.
+    @Test
+    public void moonDeletionNotOwned() throws SQLException {
+        // Titan belongs to Superman. The DAO would delete it if asked.
+        Mockito.when(moonDao.deleteMoon("Titan")).thenReturn(true);
+
+        MoonFail error = Assertions.assertThrows(MoonFail.class, () -> moonService.deleteMoon("Titan"));
+        Assertions.assertEquals("Invalid planet identifier", error.getMessage());
+
+    }
 }
