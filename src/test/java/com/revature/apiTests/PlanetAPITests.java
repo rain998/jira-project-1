@@ -47,11 +47,24 @@ public class PlanetAPITests extends APITestBase {
                 .body("ownerId", everyItem(equalTo(ownerID)));
     }
 
+    @Test
+    void sadGetPlanetOwnerId() {
+        int ownerID = 103;
+        given()
+                .filter(session)
+                .pathParam("ownerId", ownerID)
+                .when()
+                .get("/planetarium/user/{ownerId}/planet")
+                .then()
+                .statusCode(200)
+                .body("$", hasSize(0));
+    }
+
     @ParameterizedTest
     @CsvSource({
-            "Planetone,",
-            "planetTwo, jpgExample.jpg",
-            "PlanetThree, pngExample.png"
+            "P,",
+            "Planet00000000000000000000000, jpgExample.jpg",
+            "Planet_- 2, pngExample.png"
     })
     void createPlanetValidPaths(String name, String imageFile) throws Exception {
         int ownerID = 1;
@@ -81,6 +94,9 @@ public class PlanetAPITests extends APITestBase {
     @ParameterizedTest
     @CsvSource({
             "'',1,,Invalid planet name",
+            "Planet0000000000000000000000000,1,,Invalid planet name",
+            "Planet_- 2%,1,,Invalid planet name",
+            "Mars,1,,Invalid planet name",
             "planetTwo,-1,,Invalid owner identifier",
             "PlanetThree,1, GIFExample.gif,Invalid file type"
     })
@@ -109,6 +125,40 @@ public class PlanetAPITests extends APITestBase {
                 .body(equalTo(expectedMessage));
 
     }
+
+    @Test
+    void createPlanetWithoutLoggingIn() {
+        int ownerId = 1;
+        String body = """
+                {"planetName": "TestPlanet", "ownerId": 1}""";
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(body)
+                .pathParam("ownerId", ownerId)
+                .when()
+                .post("planetarium/user/{ownerId}/planet")
+                .then()
+                .statusCode(401);
+    }
+
+    @Test
+    void createPlanetLoggedInAsSomeoneElse() {
+        int ownerId = 2;
+        String body = """
+                {"planetName": "TestPlanet", "ownerId": 2}""";
+
+        given()
+                .filter(session)
+                .contentType(ContentType.JSON)
+                .body(body)
+                .pathParam("ownerId", ownerId)
+                .when()
+                .post("planetarium/user/{ownerId}/planet")
+                .then()
+                .statusCode(401);
+    }
+
     @Test
     void DeletePlanetValid(){
         given()
@@ -145,6 +195,29 @@ public class PlanetAPITests extends APITestBase {
         .then()
                 .statusCode(400)
                 .body(equalTo(expectedMessage));
+    }
+
+    @Test
+    void DeletePlanetWithoutLogin(){
+        given()
+                .pathParams("ownerId", 1)
+                .pathParam("identifier","Earth")
+                .when()
+                .delete("/planetarium/user/{ownerId}/planet/{identifier}")
+                .then()
+                .statusCode(401);
+    }
+
+    @Test
+    void DeletePlanetBelongingToAnotherUser(){
+        given()
+                .filter(session)
+                .pathParams("ownerId", 2)
+                .pathParam("identifier","Mars")
+                .when()
+                .delete("/planetarium/user/{ownerId}/planet/{identifier}")
+                .then()
+                .statusCode(401);
     }
 
 }

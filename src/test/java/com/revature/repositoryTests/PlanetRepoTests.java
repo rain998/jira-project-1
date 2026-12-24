@@ -2,9 +2,12 @@ package com.revature.repositoryTests;
 
 import com.revature.planetarium.entities.Planet;
 import com.revature.planetarium.repository.planet.PlanetDaoImp;
+import com.revature.utility.Image;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -104,7 +107,7 @@ public class PlanetRepoTests {
     // TE-63: A valid planet is saved and returned with an ID.
     @Test
     public void happyPlanetCreation() throws SQLException {
-        String name = "P".repeat(30); // Exactly at the maximum boundary
+        String name = "Ab3_-0000000000000000000000000";
         Planet newPlanet = new Planet(0, name, 1);
 
         Optional<Planet> result = planet.createPlanet(newPlanet);
@@ -139,6 +142,34 @@ public class PlanetRepoTests {
         Assertions.assertTrue(saved.isPresent(), "Planet should be saved in the database");
         Assertions.assertEquals(created.get().getPlanetId(),
                 saved.get().getPlanetId(), "Saved planet ID should match the returned ID");
+    }
+
+    @ParameterizedTest
+    @CsvSource(value = {
+            "TestPlanet,1,JPG-Planet.jpg",
+            "TestPlanet,1,PNG-Planet.png"
+    })
+    public void happyPlanetCreationWithImage(String name, int ownerId, String filename) {
+        try {
+            Planet testPlanet = new Planet(0, name, ownerId);
+            if (filename != null) {
+                String image = Image.convertImageToBase64String(filename);
+                testPlanet.setImageData(image);
+            }
+            var created = planet.createPlanet(testPlanet);
+            Assertions.assertTrue(created.isPresent(), "One-character name should be accepted");
+            Assertions.assertTrue(created.get().getPlanetId() > 0, "Created planet should have an ID");
+            Assertions.assertEquals(name, created.get().getPlanetName(), "Returned planet should have the submitted name");
+            Assertions.assertEquals(1, created.get().getOwnerId(), "Returned planet should have the submitted owner ID");
+
+            // Check the database, not only the returned object.
+            Optional<Planet> saved = planet.readPlanet(name);
+            Assertions.assertTrue(saved.isPresent(), "Planet should be saved in the database");
+            Assertions.assertEquals(created.get().getPlanetId(),
+                    saved.get().getPlanetId(), "Saved planet ID should match the returned ID");
+        } catch (Exception e) {
+            Assertions.fail(e.getMessage());
+        }
     }
 
     // TE-63: An empty name is below the minimum length and must be rejected.
@@ -197,6 +228,31 @@ public class PlanetRepoTests {
 
         Assertions.assertTrue(error.getMessage()
                 .contains("name_length_check"));
+    }
+
+    @ParameterizedTest
+    @CsvSource(value = {
+            "Planet_- 2%,1,,name_character_check",
+            "TestPlanet,1,GIF-Planet.gif,image_type_check",
+            "TestPlanet,-1,,foreign"
+    })
+    public void sadPlanetCreationTests(String name, int ownerId, String filename, String message) {
+        try {
+            Planet testPlanet = new Planet(0, name, ownerId);
+
+            if (filename != null) {
+                String image = Image.convertImageToBase64String(filename);
+                testPlanet.setImageData(image);
+            }
+
+            SQLException error = Assertions.assertThrows(
+                    SQLException.class,
+                    () -> planet.createPlanet(testPlanet)
+            );
+            Assertions.assertTrue(error.getMessage().contains(message));
+        } catch (IOException e) {
+            Assertions.fail(e.getMessage());
+        }
     }
 
     // TE-66: Deleting an existing planet removes its database row.

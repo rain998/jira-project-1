@@ -49,7 +49,14 @@ public class UserAPITests extends APITestBase{
     @ParameterizedTest
     @CsvSource({
             "Thisusernameiswayyyyyyyyyyyyyyyytolong,Password123,Invalid username",
+            "Ab3_,Password123,Invalid username",
+            ",Password123,Invalid username",
+            "1User,Password123,Invalid username",
+            "Batman,Password123,Invalid username",
             "Newuser99,Thispasswordiswayyyyyyyyyyyyyyytoolong123, Invalid password",
+            "NewUser4,Pas0,Invalid password",
+            "NewUser5,PASSW0RD, Invalid password",
+            "NewUser5,1Password, Invalid password",
             "%NewUser2, Password123, Invalid username",
             "NewUser3, %Password123, Invalid password"
     })
@@ -65,11 +72,17 @@ public class UserAPITests extends APITestBase{
                 .statusCode(400)
                 .body(equalTo(expectedMessage));
     }
-    @Test
-    void goodRegistrationAPITest(){
+    @ParameterizedTest
+    @CsvSource({
+            "Ab3_-,Password123",
+            "Ab3_-0000000000000000000000000,Password123",
+            "Username,Pass0",
+            "Username,Password-_00000000000000000000"
+    })
+    void goodRegistrationAPITest(String username, String password){
         String body = """
-            {"username": "UserName4", "password": "Password123"}
-            """;
+            {"username": "%s", "password": "%s"}
+            """.formatted(username,password);
         given()
                 .contentType(ContentType.JSON)
                 .body(body)

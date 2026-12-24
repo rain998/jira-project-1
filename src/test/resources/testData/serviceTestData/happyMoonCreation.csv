@@ -2,3 +2,7 @@ name,planetId,filename
 Luna,1,
 Moon_1,1,
 Moon-2,2,
+M,1,
+Moon0000000000000000000000000,1,
+TestMoon,1,JPG-Planet.jpg,
+TestMoon,1,PNG-Planet.png

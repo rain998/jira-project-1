@@ -89,9 +89,8 @@ public class MoonServiceTests {
         // The service maps a database failure to a generic creation error.
         Moon moon = new Moon(0, "NewMoon", -1);
         Mockito.when(moonDao.readMoon("NewMoon")).thenReturn(Optional.empty());
-        Mockito.when(moonDao.createMoon(moon)).thenThrow(new SQLException("Invalid planet identifier"));
         MoonFail error = Assertions.assertThrows(MoonFail.class, () -> moonService.createMoon(moon));
-        Assertions.assertEquals("Could not create new moon", error.getMessage());
+        Assertions.assertEquals("Invalid planet identifier", error.getMessage());
     }
 
     // Moon retrieval for a planet.

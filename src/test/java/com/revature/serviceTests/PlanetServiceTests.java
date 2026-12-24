@@ -246,8 +246,9 @@ public class PlanetServiceTests {
         // Initializing test data
         final int OWNER_ID = 1;
         final String PLANET_NAME = "Mars";
+
         List<Planet> planetList = new ArrayList<>();
-        Planet testPlanet = new Planet(2, "Mars", 2);
+        Planet testPlanet = new Planet(1, "Earth", 1);
         planetList.add(testPlanet);
 
         try {

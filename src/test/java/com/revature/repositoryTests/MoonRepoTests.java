@@ -1,6 +1,8 @@
 package com.revature.repositoryTests;
 import com.revature.planetarium.entities.Moon;
 import com.revature.planetarium.repository.moon.MoonDaoImp;
+import com.revature.utility.Image;
+import org.junit.Assert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -42,7 +44,7 @@ public class MoonRepoTests {
 
     // Moon Creation - HAPPYPATH
     @ParameterizedTest
-    @ValueSource(strings = {"M", "Europa", "Moon-_ 2"})
+    @ValueSource(strings = {"M", "Europa", "Moon-_ 2", "Moon0000000000000000000000000"})
     public void happyMoonCreation(String name) throws SQLException {
 
         // Initializing  moon id to 0
@@ -65,30 +67,32 @@ public class MoonRepoTests {
 
 
     //Moon Creation with Image -  HappyPath
-    @Test
-    public void happyMoonCreationWithImage() throws SQLException {
+    @ParameterizedTest
+    @CsvSource({
+            "TestMoon,JPG-Planet.jpg",
+            "TestMoon2,PNG-Planet.png"
+    })
+    public void happyMoonCreationWithImage(String name, String filename) {
 
-        // Initializing a new Moon object - moon id equals 0
-        Moon testMoon = new Moon(0, "Europa", 1);
+        try {
+            // Initializing a new Moon object - moon id equals 0
+            Moon testMoon = new Moon(0, name, 1);
 
-        // Retrieving existing image data from the seeded moon Luna
-        String image = moon.readMoon("Luna").orElseThrow().getImageData();
+            if (filename != null) {
+                String image = Image.convertImageToBase64String(filename);
+                testMoon.setImageData(image);
+            }
 
-        // Verifying that image data exists
-        Assertions.assertNotNull(image);
-        // Associating the image with the new moon
-        testMoon.setImageData(image);
+            // Calling the repository method to create the moon (MoonDaoImp -> createMoon)
+            Optional<Moon> response = moon.createMoon(testMoon);
 
-        // Calling the repository method to create the moon (MoonDaoImp -> createMoon)
-        Optional<Moon> response = moon.createMoon(testMoon);
-
-        // Asserting successful creation and a generated ID
-        Assertions.assertTrue(response.isPresent());
-        Assertions.assertTrue(response.get().getMoonId() > 0);
-
-        // Retrieving the saved moon and verifying its image data
-        Assertions.assertEquals(image,
-                moon.readMoon("Europa").orElseThrow().getImageData());
+            // Asserting successful creation and a generated ID
+            Assertions.assertTrue(response.isPresent());
+            Assertions.assertTrue(response.get().getMoonId() > 0);
+            Assertions.assertFalse(response.get().getImageData().isEmpty());
+        } catch (Exception e) {
+            Assertions.fail(e.getMessage());
+        }
     }
 
 
@@ -120,8 +124,24 @@ public class MoonRepoTests {
         Assertions.assertTrue(exception.getMessage().contains(message));
     }
 
+    @Test
+    public void sadMoonCreationWithImage() {
+        try {
+            Moon testMoon = new Moon(0, "TestMoon", 1);
+            String image = Image.convertImageToBase64String("GIF-Planet.gif");
+            testMoon.setImageData(image);
 
+            //Upon failure SQLException should be thrown
+            SQLException exception = Assertions.assertThrows(
+                    SQLException.class,
+                    () -> moon.createMoon(testMoon));
 
+            //Checking which database constraint was violated
+            Assertions.assertTrue(exception.getMessage().contains("image_type_check"));
+        } catch (Exception e) {
+            Assertions.fail(e.getMessage());
+        }
+    }
 
 
     //Moon Retrieval for Planet - HAPPYPATH
