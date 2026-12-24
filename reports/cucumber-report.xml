@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Cucumber" time="132.784" tests="52" skipped="0" failures="3" errors="0" timestamp="2026-12-08T19:46:03.892748300Z">
-<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.1" time="3.061">
+<testsuite name="Cucumber" time="158.598" tests="52" skipped="0" failures="3" errors="0" timestamp="2026-12-24T19:38:31.365277200Z">
+<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.1" time="5.841">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -8,7 +8,7 @@ When The user submits a moon with name "M"..................................pass
 Then The moon name should be "valid"........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.2" time="3.084">
+<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.2" time="3.631">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -16,7 +16,7 @@ When The user submits a moon with name "Moon0000000000000000000000000"......pass
 Then The moon name should be "valid"........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.3" time="3.23">
+<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.3" time="5.487">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -24,7 +24,7 @@ When The user submits a moon with name "Moon00000000000000000000000000".....pass
 Then The moon name should be "valid"........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.4" time="1.316">
+<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.4" time="1.484">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -32,7 +32,7 @@ When The user submits a moon with name ""...................................pass
 Then The moon name should be "invalid"......................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.5" time="1.457">
+<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.5" time="1.507">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -40,7 +40,7 @@ When The user submits a moon with name "Moon000000000000000000000000000"....pass
 Then The moon name should be "invalid"......................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.6" time="3.48">
+<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.6" time="3.457">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -48,7 +48,7 @@ When The user submits a moon with name "Moon-_ 2"...........................pass
 Then The moon name should be "valid"........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.7" time="1.418">
+<testcase classname="Moon management" name="Validate moon name length and supported characters - #1.7" time="1.357">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -56,7 +56,7 @@ When The user submits a moon with name "Moon-_ 2%"..........................pass
 Then The moon name should be "invalid"......................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon name uniqueness" time="1.59">
+<testcase classname="Moon management" name="Validate moon name uniqueness" time="2.123">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -65,7 +65,7 @@ When The user submits a moon with name "Moon-_ 2"...........................pass
 Then The moon name should be "invalid"......................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon ownership" time="2.838">
+<testcase classname="Moon management" name="Validate moon ownership" time="3.544">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -73,7 +73,7 @@ When The user submits a moon named "OwnershipMoon" for planet "1"...........pass
 Then The moon "OwnershipMoon" should belong to planet "1"...................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate deletion of associated moons" time="8.311">
+<testcase classname="Moon management" name="Validate deletion of associated moons" time="8.98">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -83,7 +83,7 @@ When The user deletes the planet "DeleteTestPlanet".........................pass
 Then The moon "DeleteTestMoon" should no longer exist.......................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon image association" time="3.236">
+<testcase classname="Moon management" name="Validate moon image association" time="4.42">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -91,7 +91,7 @@ When The user submits a moon named "ImageMoon" with a "JPEG" image..........pass
 Then The moon "ImageMoon" should have an associated image...................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate moon creation without an image" time="3.5">
+<testcase classname="Moon management" name="Validate moon creation without an image" time="3.795">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -99,7 +99,7 @@ When The user submits a moon with name "NoImageMoon"........................pass
 Then The moon name should be "valid"........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate supported moon image formats - #1.1" time="3.873">
+<testcase classname="Moon management" name="Validate supported moon image formats - #1.1" time="4.246">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -107,12 +107,12 @@ When The user submits a moon named "JPEGMoon" with a "JPEG" image...........pass
 Then The moon image submission should be "valid"............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate supported moon image formats - #1.2" time="12.666">
+<testcase classname="Moon management" name="Validate supported moon image formats - #1.2" time="14.731">
 <failure type="org.opentest4j.AssertionFailedError" message="Expected moon PNGMoon to be created, but it did not appear.">
 <![CDATA[org.opentest4j.AssertionFailedError: Expected moon PNGMoon to be created, but it did not appear.
 	at org.junit.jupiter.api.Assertions.fail(Assertions.java:142)
-	at com.revature.steps.MoonSteps.verifyMoonImage(MoonSteps.java:171)
-	at com.revature.steps.MoonSteps.verifyMoonImageFormat(MoonSteps.java:210)
+	at com.revature.systemTests.steps.MoonSteps.verifyMoonImage(MoonSteps.java:169)
+	at com.revature.systemTests.steps.MoonSteps.verifyMoonImageFormat(MoonSteps.java:208)
 	at ✽.The moon image submission should be "valid"(classpath:features/moonTests.feature:69)
 ]]>
 </failure>
@@ -123,7 +123,7 @@ When The user submits a moon named "PNGMoon" with a "PNG" image.............pass
 Then The moon image submission should be "valid"............................failed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate supported moon image formats - #1.3" time="3.615">
+<testcase classname="Moon management" name="Validate supported moon image formats - #1.3" time="3.414">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -131,7 +131,7 @@ When The user submits a moon named "GIFMoon" with a "GIF" image.............pass
 Then The moon image submission should be "invalid"..........................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Moon management" name="Validate supported moon image formats - #1.4" time="3.028">
+<testcase classname="Moon management" name="Validate supported moon image formats - #1.4" time="3.303">
 <system-out><![CDATA[
 Given User is logged into Planetarium.......................................passed
 And The user has an existing planet.........................................passed
@@ -139,63 +139,63 @@ When The user submits a moon named "BMPMoon" with a "BMP" image.............pass
 Then The moon image submission should be "invalid"..........................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.1" time="5.361">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.1" time="5.191">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "p"............................................passed
 Then the planet submission should be "valid" in the browser.................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.2" time="4.832">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.2" time="5.309">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "Planet00000000000000000000000"................passed
 Then the planet submission should be "valid" in the browser.................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.3" time="0.569">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.3" time="0.802">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "".............................................passed
 Then the planet submission should be "invalid" in the browser...............passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.4" time="1.169">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.4" time="1.702">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "Planet0000000000000000000000000"..............passed
 Then the planet submission should be "invalid" in the browser...............passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.5" time="5.342">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.5" time="5.935">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "Planet_- 2"...................................passed
 Then the planet submission should be "valid" in the browser.................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.6" time="1.133">
+<testcase classname="Planet requirements in the browser" name="Planet name validation without an image - #1.6" time="1.887">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "Planet_- 2%"..................................passed
 Then the planet submission should be "invalid" in the browser...............passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="A seed planet name cannot be reused - #1.1" time="1.61">
+<testcase classname="Planet requirements in the browser" name="A seed planet name cannot be reused - #1.1" time="2.038">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "Earth"........................................passed
 Then the planet submission should be "invalid" in the browser...............passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="A seed planet name cannot be reused - #1.2" time="1.602">
+<testcase classname="Planet requirements in the browser" name="A seed planet name cannot be reused - #1.2" time="2.067">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "Mars".........................................passed
 Then the planet submission should be "invalid" in the browser...............passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="A planet name cannot be reused" time="7.795">
+<testcase classname="Planet requirements in the browser" name="A planet name cannot be reused" time="8.746">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "Unique Planet"................................passed
@@ -204,7 +204,7 @@ When I submit a planet named "Unique Planet" again..........................pass
 Then the duplicate planet should be rejected................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Batman sees his planet and Superman does not" time="6.917">
+<testcase classname="Planet requirements in the browser" name="Batman sees his planet and Superman does not" time="8.324">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "Owned Planet".................................passed
@@ -213,18 +213,18 @@ When I log out and log in as Superman.......................................pass
 Then I should not see the planet named "Owned Planet".......................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.1" time="5.368">
+<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.1" time="5.897">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "JPG Planet" with a JPEG image.................passed
 Then the planet image submission should be "valid" in the browser...........passed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.2" time="11.86">
+<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.2" time="14.0">
 <failure type="org.opentest4j.AssertionFailedError" message="Expected planet 'PNG Planet' with an image to appear; alert: null ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;">
 <![CDATA[org.opentest4j.AssertionFailedError: Expected planet 'PNG Planet' with an image to appear; alert: null ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
-	at com.revature.steps.PlanetSteps.checkImageSubmission(PlanetSteps.java:87)
+	at com.revature.systemTests.steps.PlanetSteps.checkImageSubmission(PlanetSteps.java:87)
 	at ✽.the planet image submission should be "valid" in the browser(classpath:features/planetTests.feature:50)
 ]]>
 </failure>
@@ -234,25 +234,25 @@ When I submit a planet named "PNG Planet" with a PNG image..................pass
 Then the planet image submission should be "valid" in the browser...........failed
 ]]></system-out>
 </testcase>
-<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.3" time="3.165">
+<testcase classname="Planet requirements in the browser" name="Planet image formats - #1.3" time="3.611">
 <system-out><![CDATA[
 Given I log in as Batman....................................................passed
 When I submit a planet named "GIF Planet" with a GIF image..................passed
 Then the planet image submission should be "invalid" in the browser.........passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username uniqueness - #1.1" time="0.639">
+<testcase classname="User Registration" name="Validate username uniqueness - #1.1" time="0.749">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with username: "username01" and password: "Password123"..passed
 Then Username validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username uniqueness - #1.2" time="5.326">
+<testcase classname="User Registration" name="Validate username uniqueness - #1.2" time="6.817">
 <failure type="org.opentest4j.AssertionFailedError" message="Expected a username validation alert. ==&gt; expected: not &lt;null&gt;">
 <![CDATA[org.opentest4j.AssertionFailedError: Expected a username validation alert. ==> expected: not <null>
 	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:345)
-	at com.revature.steps.RegistrationSteps.usernameValidationResult(RegistrationSteps.java:33)
+	at com.revature.systemTests.steps.RegistrationSteps.usernameValidationResult(RegistrationSteps.java:33)
 	at ✽.Username validation should be: "invalid"(classpath:features/registrationTests.feature:8)
 ]]>
 </failure>
@@ -262,147 +262,147 @@ When A user registers with username: "Batman" and password: "Password123"...pass
 Then Username validation should be: "invalid"...............................failed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.1" time="0.632">
+<testcase classname="User Registration" name="Validate username length - #1.1" time="0.708">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with username: "Ab3_-" and password: "Password123"....passed
 Then Username validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.2" time="0.695">
+<testcase classname="User Registration" name="Validate username length - #1.2" time="0.79">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with username: "Ab3_-0000000000000000000000000" and password: "Password123"..passed
 Then Username validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.3" time="0.152">
+<testcase classname="User Registration" name="Validate username length - #1.3" time="0.26">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with username: "Ab3_" and password: "Password123".....passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username length - #1.4" time="0.107">
+<testcase classname="User Registration" name="Validate username length - #1.4" time="0.343">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with username: "Ab3_-000000000000000000000000000" and password: "Password123"..passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password length - #1.1" time="0.616">
+<testcase classname="User Registration" name="Validate password length - #1.1" time="0.743">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with password: "Pass0" and username: "Username01".....passed
 Then Password validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password length - #1.2" time="0.686">
+<testcase classname="User Registration" name="Validate password length - #1.2" time="0.837">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with password: "Password-_00000000000000000000" and username: "Username02"..passed
 Then Password validation should be: "valid".................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password length - #1.3" time="0.164">
+<testcase classname="User Registration" name="Validate password length - #1.3" time="0.307">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with password: "Pas0" and username: "Username03"......passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password length - #1.4" time="0.144">
+<testcase classname="User Registration" name="Validate password length - #1.4" time="0.264">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with password: "Password00000000000000000000000" and username: "Username04"..passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username starts with a letter - #1.1" time="0.165">
+<testcase classname="User Registration" name="Validate username starts with a letter - #1.1" time="0.254">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with username: "_InvalidUsername" and password: "Password123"..passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate username starts with a letter - #1.2" time="0.149">
+<testcase classname="User Registration" name="Validate username starts with a letter - #1.2" time="0.233">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with username: "1InvalidUsername" and password: "Password123"..passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password starts with a letter - #1.1" time="0.132">
+<testcase classname="User Registration" name="Validate password starts with a letter - #1.1" time="0.227">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with password: "_password" and username: "Username05"..passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password starts with a letter - #1.2" time="0.149">
+<testcase classname="User Registration" name="Validate password starts with a letter - #1.2" time="0.218">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with password: "1password" and username: "Username06"..passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate allowed username characters - #1.1" time="0.124">
+<testcase classname="User Registration" name="Validate allowed username characters - #1.1" time="0.301">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with username: "Username%" and password: "Password123"..passed
 Then Username validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password requirements - #1.1" time="0.103">
+<testcase classname="User Registration" name="Validate password requirements - #1.1" time="0.346">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with password: "Password-_0%" and username: "Username08"..passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="User Registration" name="Validate password requirements - #1.2" time="0.637">
+<testcase classname="User Registration" name="Validate password requirements - #1.2" time="0.818">
 <system-out><![CDATA[
 Given The registration system is available..................................passed
 When A user registers with password: "password" and username: "Username09"..passed
 Then Password validation should be: "invalid"...............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Passwords should never be visible in plain text - #1.1" time="0.764">
+<testcase classname="Security Tests" name="Passwords should never be visible in plain text - #1.1" time="0.566">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Batman", "Iamthenight1939".........passed
 Then The password should not be visible in the DOM: "Iamthenight1939".......passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.1" time="0.744">
+<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.1" time="1.015">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Batman", "Iamthenight1939".........passed
 Then Other user resources should not be visible: "Mars".....................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.2" time="0.757">
+<testcase classname="Security Tests" name="Users should only be able to interact with resources they have added to the Planetarium - #1.2" time="1.047">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Superman", "Iamop1938".............passed
 Then Other user resources should not be visible: "Earth"....................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Only logged in Users should be able to access the Planetarium home page" time="0.082">
+<testcase classname="Security Tests" name="Only logged in Users should be able to access the Planetarium home page" time="0.213">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user attempts to access planetarium without logging in.............passed
 Then Login page should be displayed.........................................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.1" time="0.629">
+<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.1" time="0.799">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Matban", "Iamthenight1939".........passed
 Then The user should still be on the login page.............................passed
 ]]></system-out>
 </testcase>
-<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.2" time="0.666">
+<testcase classname="Security Tests" name="Attempting to login with incorrect credentials - #1.2" time="0.204">
 <system-out><![CDATA[
 Given The user is on the login page.........................................passed
 When The user logs in with credentials: "Batman", "Iamthekite1939"..........passed
