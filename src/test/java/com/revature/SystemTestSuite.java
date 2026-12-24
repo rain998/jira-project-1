@@ -1,4 +1,4 @@
-package com.revature.systemTests;
+package com.revature;
 
 import org.junit.platform.suite.api.*;
 
@@ -12,4 +12,4 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature.systemTests")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME,
         value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
-public class TestRunner {}
+public class SystemTestSuite {}
